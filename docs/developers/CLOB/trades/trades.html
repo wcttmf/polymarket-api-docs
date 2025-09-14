@@ -1,0 +1,43 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><button><div>Python</div><div></div></button><button><div>Typescript</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><span><pre><code><span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> TradeParams</span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.get_trades(</span></span>
+<span><span>    TradeParams(</span></span>
+<span><span>        maker_address</span><span>=</span><span>client.get_address(),</span></span>
+<span><span>        market</span><span>=</span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>    ),</span></span>
+<span><span>)</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></span></div></div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Trades</div><div><h1>Get Trades</h1></div></div></header><div><div><div><div><div><div><button><div>Python</div><div></div></button><button><div>Typescript</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><span><pre><code><span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> TradeParams</span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.get_trades(</span></span>
+<span><span>    TradeParams(</span></span>
+<span><span>        maker_address</span><span>=</span><span>client.get_address(),</span></span>
+<span><span>        market</span><span>=</span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>    ),</span></span>
+<span><span>)</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></span></div></div></div><div></div></div></div></div></div></div><div><div><div><svg><path></path></svg></div><div> This endpoint requires a L2 Header. </div></div>
+<span>Get trades for the authenticated user based on the provided filters.</span>
+<span><strong>HTTP REQUEST</strong></span>
+<span><code>GET /&lt;clob-endpoint&gt;/data/trades</code></span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Request Parameters</span></h3>
+<table><thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td>no</td><td>string</td><td>id of trade to fetch</td></tr><tr><td>taker</td><td>no</td><td>string</td><td>address to get trades for where it is included as a taker</td></tr><tr><td>maker</td><td>no</td><td>string</td><td>address to get trades for where it is included as a maker</td></tr><tr><td>market</td><td>no</td><td>string</td><td>market for which to get the trades (condition ID)</td></tr><tr><td>before</td><td>no</td><td>string</td><td>unix timestamp representing the cutoff up to which trades that happened before then can be included</td></tr><tr><td>after</td><td>no</td><td>string</td><td>unix timestamp representing the cutoff for which trades that happened after can be included</td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Response Format</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>null</td><td>Trade[]</td><td>list of trades filtered by query parameters</td></tr></tbody></table>
+<span>A <code>Trade</code> object is of the form:</span>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td>string</td><td>trade id</td></tr><tr><td>taker_order_id</td><td>string</td><td>hash of taker order (market order) that catalyzed the trade</td></tr><tr><td>market</td><td>string</td><td>market id (condition id)</td></tr><tr><td>asset_id</td><td>string</td><td>asset id (token id) of taker order (market order)</td></tr><tr><td>side</td><td>string</td><td>buy or sell</td></tr><tr><td>size</td><td>string</td><td>size</td></tr><tr><td>fee_rate_bps</td><td>string</td><td>the fees paid for the taker order expressed in basic points</td></tr><tr><td>price</td><td>string</td><td>limit price of taker order</td></tr><tr><td>status</td><td>string</td><td>trade status (see above)</td></tr><tr><td>match_time</td><td>string</td><td>time at which the trade was matched</td></tr><tr><td>last_update</td><td>string</td><td>timestamp of last status update</td></tr><tr><td>outcome</td><td>string</td><td>human readable outcome of the trade</td></tr><tr><td>maker_address</td><td>string</td><td>funder address of the taker of the trade</td></tr><tr><td>owner</td><td>string</td><td>api key of taker of the trade</td></tr><tr><td>transaction_hash</td><td>string</td><td>hash of the transaction where the trade was executed</td></tr><tr><td>bucket_index</td><td>integer</td><td>index of bucket for trade in case trade is executed in multiple transactions</td></tr><tr><td>maker_orders</td><td>MakerOrder[]</td><td>list of the maker trades the taker trade was filled against</td></tr><tr><td>type</td><td>string</td><td>side of the trade: TAKER or MAKER</td></tr></tbody></table>
+<span>A <code>MakerOrder</code> object is of the form:</span>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>order_id</td><td>string</td><td>id of maker order</td></tr><tr><td>maker_address</td><td>string</td><td>maker address of the order</td></tr><tr><td>owner</td><td>string</td><td>api key of the owner of the order</td></tr><tr><td>matched_amount</td><td>string</td><td>size of maker order consumed with this trade</td></tr><tr><td>fee_rate_bps</td><td>string</td><td>the fees paid for the taker order expressed in basic points</td></tr><tr><td>price</td><td>string</td><td>price of maker order</td></tr><tr><td>asset_id</td><td>string</td><td>token/asset id</td></tr><tr><td>outcome</td><td>string</td><td>human readable outcome of the maker order</td></tr><tr><td>side</td><td>string</td><td>the side of the maker order. Can be <code>buy</code> or <code>sell</code></td></tr></tbody></table>
+<div><div><div><div><button><div>Python</div><div></div></button><button><div>Typescript</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> TradeParams</span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.get_trades(</span></span>
+<span><span>    TradeParams(</span></span>
+<span><span>        maker_address</span><span>=</span><span>client.get_address(),</span></span>
+<span><span>        market</span><span>=</span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>    ),</span></span>
+<span><span>)</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></div></div></div><div></div></div></div></div></div><div><a><svg><path></path></svg><span>Trades Overview</span></a><a><span>WSS Overview</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

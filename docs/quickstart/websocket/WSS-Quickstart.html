@@ -1,0 +1,112 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>Getting your API Keys</a></li><li><a>Using those keys to connect to the Market or User Websocket</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Websocket</div><div><h1>WSS Quickstart</h1></div></div></header><div></div><div><span>The following code samples and explanation will show you how to subsribe to the Marker and User channels of the Websocket.
+You’ll need your API keys to do this so we’ll start with that.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Getting your API Keys</span></h2>
+<div><div><div><button><div>DeriveAPIKeys-Python</div><div></div></button><button><div>DeriveAPIKeys-TS</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> #This is your Private Key. If using email login export from https://reveal.magic.link/polymarket otherwise export from your Web3 Application</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
+<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address you deposit/send USDC to to FUND your Polymarket account.</span></span>
+<span></span>
+<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>print</span><span>( client.derive_api_key() )</span></span>
+<span></span>
+</code></pre></div></div><div><button><svg><circle></circle><circle></circle><circle></circle></svg>See all 20 lines</button></div></div><div></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Using those keys to connect to the Market or User Websocket</span></h2>
+<div><div><div><button><div>WSS-Connection</div><div></div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>from</span><span> websocket </span><span>import</span><span> WebSocketApp</span></span>
+<span><span>import</span><span> json</span></span>
+<span><span>import</span><span> time</span></span>
+<span><span>import</span><span> threading</span></span>
+<span></span>
+<span><span>MARKET_CHANNEL</span><span> =</span><span> "market"</span></span>
+<span><span>USER_CHANNEL</span><span> =</span><span> "user"</span></span>
+<span></span>
+<span></span>
+<span><span>class</span><span> WebSocketOrderBook</span><span>:</span></span>
+<span><span>    def</span><span> __init__</span><span>(</span><span>self</span><span>, </span><span>channel_type</span><span>, </span><span>url</span><span>, </span><span>data</span><span>, </span><span>auth</span><span>, </span><span>message_callback</span><span>, </span><span>verbose</span><span>):</span></span>
+<span><span>        self</span><span>.channel_type </span><span>=</span><span> channel_type</span></span>
+<span><span>        self</span><span>.url </span><span>=</span><span> url</span></span>
+<span><span>        self</span><span>.data </span><span>=</span><span> data</span></span>
+<span><span>        self</span><span>.auth </span><span>=</span><span> auth</span></span>
+<span><span>        self</span><span>.message_callback </span><span>=</span><span> message_callback</span></span>
+<span><span>        self</span><span>.verbose </span><span>=</span><span> verbose</span></span>
+<span><span>        furl </span><span>=</span><span> url </span><span>+</span><span> "/ws/"</span><span> +</span><span> channel_type</span></span>
+<span><span>        self</span><span>.ws </span><span>=</span><span> WebSocketApp(</span></span>
+<span><span>            furl,</span></span>
+<span><span>            on_message</span><span>=</span><span>self</span><span>.on_message,</span></span>
+<span><span>            on_error</span><span>=</span><span>self</span><span>.on_error,</span></span>
+<span><span>            on_close</span><span>=</span><span>self</span><span>.on_close,</span></span>
+<span><span>            on_open</span><span>=</span><span>self</span><span>.on_open,</span></span>
+<span><span>        )</span></span>
+<span><span>        self</span><span>.orderbooks </span><span>=</span><span> {}</span></span>
+<span></span>
+<span><span>    def</span><span> on_message</span><span>(</span><span>self</span><span>, </span><span>ws</span><span>, </span><span>message</span><span>):</span></span>
+<span><span>        print</span><span>(message)</span></span>
+<span><span>        pass</span></span>
+<span></span>
+<span><span>    def</span><span> on_error</span><span>(</span><span>self</span><span>, </span><span>ws</span><span>, </span><span>error</span><span>):</span></span>
+<span><span>        print</span><span>(</span><span>"Error: "</span><span>, error)</span></span>
+<span><span>        exit</span><span>(</span><span>1</span><span>)</span></span>
+<span></span>
+<span><span>    def</span><span> on_close</span><span>(</span><span>self</span><span>, </span><span>ws</span><span>, </span><span>close_status_code</span><span>, </span><span>close_msg</span><span>):</span></span>
+<span><span>        print</span><span>(</span><span>"closing"</span><span>)</span></span>
+<span><span>        exit</span><span>(</span><span>0</span><span>)</span></span>
+<span></span>
+<span><span>    def</span><span> on_open</span><span>(</span><span>self</span><span>, </span><span>ws</span><span>):</span></span>
+<span><span>        if</span><span> self</span><span>.channel_type </span><span>==</span><span> MARKET_CHANNEL</span><span>:</span></span>
+<span><span>            ws.send(json.dumps({</span><span>"assets_ids"</span><span>: </span><span>self</span><span>.data, </span><span>"type"</span><span>: </span><span>MARKET_CHANNEL</span><span>}))</span></span>
+<span><span>        elif</span><span> self</span><span>.channel_type </span><span>==</span><span> USER_CHANNEL</span><span> and</span><span> self</span><span>.auth:</span></span>
+<span><span>            ws.send(</span></span>
+<span><span>                json.dumps(</span></span>
+<span><span>                    {</span><span>"markets"</span><span>: </span><span>self</span><span>.data, </span><span>"type"</span><span>: </span><span>USER_CHANNEL</span><span>, </span><span>"auth"</span><span>: </span><span>self</span><span>.auth}</span></span>
+<span><span>                )</span></span>
+<span><span>            )</span></span>
+<span><span>        else</span><span>:</span></span>
+<span><span>            exit</span><span>(</span><span>1</span><span>)</span></span>
+<span></span>
+<span><span>        thr </span><span>=</span><span> threading.Thread(</span><span>target</span><span>=</span><span>self</span><span>.ping, </span><span>args</span><span>=</span><span>(ws,))</span></span>
+<span><span>        thr.start()</span></span>
+<span></span>
+<span><span>    def</span><span> ping</span><span>(</span><span>self</span><span>, </span><span>ws</span><span>):</span></span>
+<span><span>        while</span><span> True</span><span>:</span></span>
+<span><span>            ws.send(</span><span>"PING"</span><span>)</span></span>
+<span><span>            time.sleep(</span><span>10</span><span>)</span></span>
+<span></span>
+<span><span>    def</span><span> run</span><span>(</span><span>self</span><span>):</span></span>
+<span><span>        self</span><span>.ws.run_forever()</span></span>
+<span></span>
+<span></span>
+<span><span>if</span><span> __name__</span><span> ==</span><span> "__main__"</span><span>:</span></span>
+<span><span>    url </span><span>=</span><span> "wss://ws-subscriptions-clob.polymarket.com"</span></span>
+<span><span>    #Complete these by exporting them from your initialized client. </span></span>
+<span><span>    api_key </span><span>=</span><span> ""</span></span>
+<span><span>    api_secret </span><span>=</span><span> ""</span></span>
+<span><span>    api_passphrase </span><span>=</span><span> ""</span></span>
+<span></span>
+<span><span>    asset_ids </span><span>=</span><span> [</span></span>
+<span><span>        "109681959945973300464568698402968596289258214226684818748321941747028805721376"</span><span>,</span></span>
+<span><span>    ]</span></span>
+<span><span>    condition_ids </span><span>=</span><span> [] </span><span># no really need to filter by this one</span></span>
+<span></span>
+<span><span>    auth </span><span>=</span><span> {</span><span>"apiKey"</span><span>: api_key, </span><span>"secret"</span><span>: api_secret, </span><span>"passphrase"</span><span>: api_passphrase}</span></span>
+<span></span>
+<span><span>    market_connection </span><span>=</span><span> WebSocketOrderBook(</span></span>
+<span><span>        MARKET_CHANNEL</span><span>, url, asset_ids, auth, </span><span>None</span><span>, </span><span>True</span></span>
+<span><span>    )</span></span>
+<span><span>    user_connection </span><span>=</span><span> WebSocketOrderBook(</span></span>
+<span><span>        USER_CHANNEL</span><span>, url, condition_ids, auth, </span><span>None</span><span>, </span><span>True</span></span>
+<span><span>    )</span></span>
+<span></span>
+<span><span>    market_connection.run()</span></span>
+<span><span>    # user_connection.run()</span></span>
+</code></pre></div></div><div><button><svg><circle></circle><circle></circle><circle></circle></svg>See all 86 lines</button></div></div></div></div></div><div><a><svg><path></path></svg><span>WSS Overview</span></a><a><span>WSS Authentication</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

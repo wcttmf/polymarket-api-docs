@@ -1,0 +1,31 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>Order Utils</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Central Limit Order Book</div><div><h1>Clients</h1></div></div></header><div></div><div><span>Polymarket has implemented reference clients that allow programmatic use of the API below:</span>
+<ul>
+<li><a>clob-client</a> (Typescript)</li>
+<li><a>py-clob-client</a> (Python)</li>
+</ul>
+<div><div><div><button><div>python_initialization</div><div></div></button><button><div>typescript_initialization</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>pip install py</span><span>-</span><span>clob</span><span>-</span><span>client</span></span>
+<span></span>
+<span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> ""</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+</code></pre></div></div></div><div></div></div></div>
+<hr/>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Order Utils</span></h2>
+<span>Polymarket has implemented utility libraries to programmatically sign and generate orders:</span>
+<ul>
+<li><a>clob-order-utils</a> (Typescript)</li>
+<li><a>python-order-utils</a> (Python)</li>
+<li><a>go-order-utils</a> (Golang)</li>
+</ul></div><div><a><svg><path></path></svg><span>Status</span></a><a><span>Authentication</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

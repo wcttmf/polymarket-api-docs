@@ -1,0 +1,96 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>Book Message</a></li><li><a>Structure</a></li><li><a>Price_change Message</a></li><li><a>Structure</a></li><li><a>tick_size_change Message</a></li><li><a>Structure</a></li><li><a>last_trade_price Message</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Websocket</div><div><h1>Market Channel</h1></div></div></header><div></div><div><span>Public channel for updates related to market updates (level 2 price data).</span>
+<span><strong>SUBSCRIBE</strong></span>
+<span><code>&lt;wss-channel&gt; market</code></span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Book Message</span></h2>
+<span>Emitted When:</span>
+<ul>
+<li>First subscribed to a market</li>
+<li>When there is a trade that affects the book</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Structure</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>event_type</td><td>string</td><td>”book”</td></tr><tr><td>asset_id</td><td>string</td><td>asset ID (token ID)</td></tr><tr><td>market</td><td>string</td><td>condition ID of market</td></tr><tr><td>timestamp</td><td>string</td><td>unix timestamp the current book generation in milliseconds (1/1,000 second)</td></tr><tr><td>hash</td><td>string</td><td>hash summary of the orderbook content</td></tr><tr><td>buys</td><td>OrderSummary[]</td><td>list of type (size, price) aggregate book levels for buys</td></tr><tr><td>sells</td><td>OrderSummary[]</td><td>list of type (size, price) aggregate book levels for sells</td></tr></tbody></table>
+<span>Where a <code>OrderSummary</code> object is of the form:</span>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>price</td><td>string</td><td>size available at that price level</td></tr><tr><td>size</td><td>string</td><td>price of the orderbook level</td></tr></tbody></table>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "event_type"</span><span>: </span><span>"book"</span><span>,</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"65818619657568813474341868652308942079804919287380422192892211131408793125422"</span><span>,</span></span>
+<span><span>  "market"</span><span>: </span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>  "bids"</span><span>: [</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".48"</span><span>, </span><span>"size"</span><span>: </span><span>"30"</span><span> },</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".49"</span><span>, </span><span>"size"</span><span>: </span><span>"20"</span><span> },</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".50"</span><span>, </span><span>"size"</span><span>: </span><span>"15"</span><span> }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "asks"</span><span>: [</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".52"</span><span>, </span><span>"size"</span><span>: </span><span>"25"</span><span> },</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".53"</span><span>, </span><span>"size"</span><span>: </span><span>"60"</span><span> },</span></span>
+<span><span>    { </span><span>"price"</span><span>: </span><span>".54"</span><span>, </span><span>"size"</span><span>: </span><span>"10"</span><span> }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"123456789000"</span><span>,</span></span>
+<span><span>  "hash"</span><span>: </span><span>"0x0...."</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Price_change Message</span></h2>
+<span>Emitted When:</span>
+<ul>
+<li>A new order is placed</li>
+<li>An order is cancelled</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Structure</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>event_type</td><td>string</td><td>”price_change”</td></tr><tr><td>asset_id</td><td>string</td><td>asset ID (token ID)</td></tr><tr><td>market</td><td>string</td><td>condition ID of market</td></tr><tr><td>price</td><td>string</td><td>price level affected</td></tr><tr><td>size</td><td>string</td><td>new aggregate size for price level</td></tr><tr><td>side</td><td>string</td><td>buy/sell</td></tr><tr><td>timestamp</td><td>string</td><td>time of event</td></tr></tbody></table>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"71321045679252212594626385532706912750332728571942532289631379312455583992563"</span><span>,</span></span>
+<span><span>  "changes"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"0.4"</span><span>,</span></span>
+<span><span>      "side"</span><span>: </span><span>"SELL"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"3300"</span></span>
+<span><span>    },</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"0.5"</span><span>,</span></span>
+<span><span>      "side"</span><span>: </span><span>"SELL"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"3400"</span></span>
+<span><span>    },</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"0.3"</span><span>,</span></span>
+<span><span>      "side"</span><span>: </span><span>"SELL"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"3400"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "event_type"</span><span>: </span><span>"price_change"</span><span>,</span></span>
+<span><span>  "market"</span><span>: </span><span>"0x5f65177b394277fd294cd75650044e32ba009a95022d88a0c1d565897d72f8f1"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"1729084877448"</span><span>,</span></span>
+<span><span>  "hash"</span><span>: </span><span>"3cd4d61e042c81560c9037ece0c61f3b1a8fbbdd"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>tick_size_change Message</span></h2>
+<span>Emitted When:</span>
+<ul>
+<li>The minimum tick size of the market changes. This happens when the book’s price reaches the limits: price &gt; 0.96 or price &lt; 0.04</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Structure</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>event_type</td><td>string</td><td>”price_change”</td></tr><tr><td>asset_id</td><td>string</td><td>asset ID (token ID)</td></tr><tr><td>market</td><td>string</td><td>condition ID of market</td></tr><tr><td>old_tick_size</td><td>string</td><td>previous minimum tick size</td></tr><tr><td>new_tick_size</td><td>string</td><td>current minimum tick size</td></tr><tr><td>side</td><td>string</td><td>buy/sell</td></tr><tr><td>timestamp</td><td>string</td><td>time of event</td></tr></tbody></table>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>"event_type"</span><span>: </span><span>"tick_size_change"</span><span>,</span></span>
+<span><span>"asset_id"</span><span>: </span><span>"65818619657568813474341868652308942079804919287380422192892211131408793125422"</span><span>,</span><span>\</span></span>
+<span><span>"market"</span><span>: </span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>"old_tick_size"</span><span>: </span><span>"0.01"</span><span>,</span></span>
+<span><span>"new_tick_size"</span><span>: </span><span>"0.001"</span><span>,</span></span>
+<span><span>"timestamp"</span><span>: </span><span>"100000000"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>last_trade_price Message</span></h2>
+<span>Emitted When:</span>
+<ul>
+<li>When a maker and taker order is matched creating a trade event.</li>
+</ul>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>"asset_id"</span><span>:</span><span>"114122071509644379678018727908709560226618148003371446110114509806601493071694"</span><span>,</span></span>
+<span><span>"event_type"</span><span>:</span><span>"last_trade_price"</span><span>,</span></span>
+<span><span>"fee_rate_bps"</span><span>:</span><span>"0"</span><span>,</span></span>
+<span><span>"market"</span><span>:</span><span>"0x6a67b9d828d53862160e470329ffea5246f338ecfffdf2cab45211ec578b0347"</span><span>,</span></span>
+<span><span>"price"</span><span>:</span><span>"0.456"</span><span>,</span></span>
+<span><span>"side"</span><span>:</span><span>"BUY"</span><span>,</span></span>
+<span><span>"size"</span><span>:</span><span>"219.217767"</span><span>,</span></span>
+<span><span>"timestamp"</span><span>:</span><span>"1750428146322"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div></div><div><a><svg><path></path></svg><span>User Channel</span></a><a><span>Overview</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

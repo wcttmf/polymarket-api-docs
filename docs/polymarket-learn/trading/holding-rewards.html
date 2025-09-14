@@ -1,0 +1,38 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>What are we doing?</a></li><li><a>Reward Rate and Conditions</a></li><li><a>Total Position Value Computation</a></li><li><a>Example</a></li><li><a>Eligible Events:</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Trading</div><div><h1>Holding Rewards</h1></div></div></header><div></div><div><h2><div><a>​<div><svg><path></path></svg></div></a></div><span>What are we doing?</span></h2>
+<span>To keep long-term pricing accurate, we’re paying 4.00% annualized Holding Reward based on your total position value in certain polymarkets. We anticipate rolling out a new reward and oracle-resolution system later this year — at which point there will be a simple 1-click migration.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Reward Rate and Conditions</span></h2>
+<span>The current rate is set at 4.00% and applies to all eligible positions. This rate is variable and subject to change at Polymarket’s discretion. We also reserve the right to introduce limits to the total amount of rewards paid out at any time. This iteration of rewards is funded through the Polymarket Treasury.</span>
+<span>Your total position value is randomly sampled once each hour, and the reward is distributed daily. Your rewards are calculated based on the total position value of your eligible positions at the time of evaluation.</span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span><strong>Total Position Value Computation</strong></span></h3>
+<span>For each eligible polymarket, we calculate the eligible position in the following way:</span>
+<span><strong>Position Valuation</strong>:</span>
+<ul>
+<li>Based on your current “Yes” and “No” shares and the most recent mid-price for each outcome.</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span><strong>Example</strong></span></h3>
+<span>If you hold at time of sample:</span>
+<ul>
+<li>30,000 “Yes” shares at a price of <strong>$0.53</strong></li>
+<li>10,000 “No” shares at a price of <strong>$0.45</strong></li>
+</ul>
+<span><strong>Total Position Value</strong> =</span>
+<span>→ <code>(30000 × 0.53) + (10000 × 0.45)</code></span>
+<span>→ <code>$15,900 + $4,500 = $20,400</code></span>
+<span><strong>Hourly Holding Reward Calculation</strong> (based on 4.00% Annual Reward):</span>
+<span>→ <code>$20400 × (0.04 / 365 / 24) ≈ $.09315068493</code></span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Eligible Events:</span></h2>
+<ul>
+<li><a>Presidential Election Winner 2028</a></li>
+<li><a>Republican Presidential Nominee 2028</a></li>
+<li><a>Democratic Presidential Nominee 2028</a></li>
+<li><a>Which party wins 2028 US Presidential Election?</a></li>
+<li><a>Balance of Power: 2026 Midterms</a></li>
+<li><a>Which party will win the Senate in 2026?</a></li>
+<li><a>Which party will win the House in 2026?</a></li>
+<li><a>Erdoğan out before 2027?</a></li>
+<li><a>Zelenskyy out as Ukraine president before 2027?</a></li>
+<li><a>Netanyahu out before 2027?</a></li>
+<li><a>Xi Jinping out before 2027?</a></li>
+<li><a>Putin out as President of Russia before 2027?</a></li>
+<li><a>Russia x Ukraine ceasefire before 2027?</a></li>
+</ul></div><div><a><svg><path></path></svg><span>Market Orders</span></a><a><span>Liquidity Rewards</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

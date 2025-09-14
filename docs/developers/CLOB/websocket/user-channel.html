@@ -1,0 +1,69 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>Trade Message</a></li><li><a>Structure</a></li><li><a>Order Message</a></li><li><a>Structure</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Websocket</div><div><h1>User Channel</h1></div></div></header><div></div><div><span>Authenticated channel for updates related to user activities (orders, trades), filtered for authenticated user by apikey.</span>
+<span><strong>SUBSCRIBE</strong></span>
+<span><code>&lt;wss-channel&gt; user</code></span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Trade Message</span></h2>
+<span>Emitted when:</span>
+<ul>
+<li>when a market order is matched (“MATCHED”)</li>
+<li>when a limit order for the user is included in a trade (“MATCHED”)</li>
+<li>subsequent status changes for trade (“MINED”, “CONFIRMED”, “RETRYING”, “FAILED”)</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Structure</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>asset_id</td><td>string</td><td>asset id (token ID) of order (market order)</td></tr><tr><td>event_type</td><td>string</td><td>”trade”</td></tr><tr><td>id</td><td>string</td><td>trade id</td></tr><tr><td>last_update</td><td>string</td><td>time of last update to trade</td></tr><tr><td>maker_orders</td><td>MakerOrder[]</td><td>array of maker order details</td></tr><tr><td>market</td><td>string</td><td>market identifier (condition ID)</td></tr><tr><td>matchtime</td><td>string</td><td>time trade was matched</td></tr><tr><td>outcome</td><td>string</td><td>outcome</td></tr><tr><td>owner</td><td>string</td><td>api key of event owner</td></tr><tr><td>price</td><td>string</td><td>price</td></tr><tr><td>side</td><td>string</td><td>BUY/SELL</td></tr><tr><td>size</td><td>string</td><td>size</td></tr><tr><td>status</td><td>string</td><td>trade status</td></tr><tr><td>taker_order_id</td><td>string</td><td>id of taker order</td></tr><tr><td>timestamp</td><td>string</td><td>time of event</td></tr><tr><td>trade_owner</td><td>string</td><td>api key of trade owner</td></tr><tr><td>type</td><td>string</td><td>”TRADE”</td></tr></tbody></table>
+<span>Where a <code>MakerOrder</code> object is of the form:</span>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>asset_id</td><td>string</td><td>asset of the maker order</td></tr><tr><td>matched_amount</td><td>string</td><td>amount of maker order matched in trade</td></tr><tr><td>order_id</td><td>string</td><td>maker order ID</td></tr><tr><td>outcome</td><td>string</td><td>outcome</td></tr><tr><td>owner</td><td>string</td><td>owner of maker order</td></tr><tr><td>price</td><td>string</td><td>price of maker order</td></tr></tbody></table>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"52114319501245915516055106046884209969926127482827954674443846427813813222426"</span><span>,</span></span>
+<span><span>  "event_type"</span><span>: </span><span>"trade"</span><span>,</span></span>
+<span><span>  "id"</span><span>: </span><span>"28c4d2eb-bbea-40e7-a9f0-b2fdb56b2c2e"</span><span>,</span></span>
+<span><span>  "last_update"</span><span>: </span><span>"1672290701"</span><span>,</span></span>
+<span><span>  "maker_orders"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "asset_id"</span><span>: </span><span>"52114319501245915516055106046884209969926127482827954674443846427813813222426"</span><span>,</span></span>
+<span><span>      "matched_amount"</span><span>: </span><span>"10"</span><span>,</span></span>
+<span><span>      "order_id"</span><span>: </span><span>"0xff354cd7ca7539dfa9c28d90943ab5779a4eac34b9b37a757d7b32bdfb11790b"</span><span>,</span></span>
+<span><span>      "outcome"</span><span>: </span><span>"YES"</span><span>,</span></span>
+<span><span>      "owner"</span><span>: </span><span>"9180014b-33c8-9240-a14b-bdca11c0a465"</span><span>,</span></span>
+<span><span>      "price"</span><span>: </span><span>"0.57"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "market"</span><span>: </span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>  "matchtime"</span><span>: </span><span>"1672290701"</span><span>,</span></span>
+<span><span>  "outcome"</span><span>: </span><span>"YES"</span><span>,</span></span>
+<span><span>  "owner"</span><span>: </span><span>"9180014b-33c8-9240-a14b-bdca11c0a465"</span><span>,</span></span>
+<span><span>  "price"</span><span>: </span><span>"0.57"</span><span>,</span></span>
+<span><span>  "side"</span><span>: </span><span>"BUY"</span><span>,</span></span>
+<span><span>  "size"</span><span>: </span><span>"10"</span><span>,</span></span>
+<span><span>  "status"</span><span>: </span><span>"MATCHED"</span><span>,</span></span>
+<span><span>  "taker_order_id"</span><span>: </span><span>"0x06bc63e346ed4ceddce9efd6b3af37c8f8f440c92fe7da6b2d0f9e4ccbc50c42"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"1672290701"</span><span>,</span></span>
+<span><span>  "trade_owner"</span><span>: </span><span>"9180014b-33c8-9240-a14b-bdca11c0a465"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"TRADE"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Order Message</span></h2>
+<span>Emitted when:</span>
+<ul>
+<li>When an order is placed (PLACEMENT)</li>
+<li>When an order is updated (some of it is matched) (UPDATE)</li>
+<li>When an order is canceled (CANCELLATION)</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Structure</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>asset_id</td><td>string</td><td>asset ID (token ID) of order</td></tr><tr><td>associate_trades</td><td>string[]</td><td>array of ids referencing trades that the order has been included in</td></tr><tr><td>event_type</td><td>string</td><td>”order”</td></tr><tr><td>id</td><td>string</td><td>order id</td></tr><tr><td>market</td><td>string</td><td>condition ID of market</td></tr><tr><td>order_owner</td><td>string</td><td>owner of order</td></tr><tr><td>original_size</td><td>string</td><td>original order size</td></tr><tr><td>outcome</td><td>string</td><td>outcome</td></tr><tr><td>owner</td><td>string</td><td>owner of orders</td></tr><tr><td>price</td><td>string</td><td>price of order</td></tr><tr><td>side</td><td>string</td><td>BUY/SELL</td></tr><tr><td>size_matched</td><td>string</td><td>size of order that has been matched</td></tr><tr><td>timestamp</td><td>string</td><td>time of event</td></tr><tr><td>type</td><td>string</td><td>PLACEMENT/UPDATE/CANCELLATION</td></tr></tbody></table>
+<div><div><div>Response</div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"52114319501245915516055106046884209969926127482827954674443846427813813222426"</span><span>,</span></span>
+<span><span>  "associate_trades"</span><span>: </span><span>null</span><span>,</span></span>
+<span><span>  "event_type"</span><span>: </span><span>"order"</span><span>,</span></span>
+<span><span>  "id"</span><span>: </span><span>"0xff354cd7ca7539dfa9c28d90943ab5779a4eac34b9b37a757d7b32bdfb11790b"</span><span>,</span></span>
+<span><span>  "market"</span><span>: </span><span>"0xbd31dc8a20211944f6b70f31557f1001557b59905b7738480ca09bd4532f84af"</span><span>,</span></span>
+<span><span>  "order_owner"</span><span>: </span><span>"9180014b-33c8-9240-a14b-bdca11c0a465"</span><span>,</span></span>
+<span><span>  "original_size"</span><span>: </span><span>"10"</span><span>,</span></span>
+<span><span>  "outcome"</span><span>: </span><span>"YES"</span><span>,</span></span>
+<span><span>  "owner"</span><span>: </span><span>"9180014b-33c8-9240-a14b-bdca11c0a465"</span><span>,</span></span>
+<span><span>  "price"</span><span>: </span><span>"0.57"</span><span>,</span></span>
+<span><span>  "side"</span><span>: </span><span>"SELL"</span><span>,</span></span>
+<span><span>  "size_matched"</span><span>: </span><span>"0"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"1672290687"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"PLACEMENT"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div></div><div><a><svg><path></path></svg><span>WSS Authentication</span></a><a><span>Market Channel</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

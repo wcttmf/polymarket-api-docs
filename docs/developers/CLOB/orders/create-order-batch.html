@@ -1,0 +1,181 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><button><div>Python</div><div></div></button><button><div>typescript</div></button><button><div>Example Payload</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><span><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> OrderArgs, OrderType, PostOrdersArgs</span></span>
+<span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
+<span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> ##This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
+<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
+<span></span>
+<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>## Create and sign a limit order buying 100 YES tokens for 0.50c each</span></span>
+<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
+<span></span>
+<span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.post_orders([</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order buying 100 YES tokens for 0.50 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"88613172803544318200496156596909968959424174365708473463931555296257475886634"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    ),</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order selling 200 NO tokens for 0.25 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"93025177978745967226369398316375153283719303181694312089956059680730874301533"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    )</span></span>
+<span><span>])</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></span></div></div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Order Manipulation</div><div><h1>Place Multiple Orders (Batching)</h1></div></div><div><p>Instructions for placing multiple orders(Batch)</p></div></header><div><div><div><div><div><div><button><div>Python</div><div></div></button><button><div>typescript</div></button><button><div>Example Payload</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><span><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> OrderArgs, OrderType, PostOrdersArgs</span></span>
+<span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
+<span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> ##This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
+<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
+<span></span>
+<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>## Create and sign a limit order buying 100 YES tokens for 0.50c each</span></span>
+<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
+<span></span>
+<span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.post_orders([</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order buying 100 YES tokens for 0.50 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"88613172803544318200496156596909968959424174365708473463931555296257475886634"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    ),</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order selling 200 NO tokens for 0.25 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"93025177978745967226369398316375153283719303181694312089956059680730874301533"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    )</span></span>
+<span><span>])</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></span></div></div></div><div></div><div></div></div></div></div></div></div><div><div><div><svg><path></path></svg></div><div> This endpoint requires a L2 Header </div></div>
+<span>Polymarket’s CLOB supports batch orders, allowing you to place up to <code>15</code> orders in a single request. Before using this feature, make sure you’re comfortable placing a single order first. You can find the documentation for that <a>here.</a></span>
+<span><strong>HTTP REQUEST</strong></span>
+<span><code>POST /&lt;clob-endpoint&gt;/orders</code></span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Request Payload Parameters</span></h3>
+<table><thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>PostOrder</td><td>yes</td><td>PostOrders[]</td><td>list of signed order objects (Signed Order + Order Type + Owner)</td></tr></tbody></table>
+<span>A <code>PostOrder</code> object is the form:</span>
+<table><thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>order</td><td>yes</td><td>order</td><td>See below table for details on crafting this object</td></tr><tr><td>orderType</td><td>yes</td><td>string</td><td>order type (“FOK”, “GTC”, “GTD”, “FAK”)</td></tr><tr><td>owner</td><td>yes</td><td>string</td><td>api key of order owner</td></tr></tbody></table>
+<span>An <code>order</code> object is the form:</span>
+<table><thead><tr><th>Name</th><th>Required</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>salt</td><td>yes</td><td>integer</td><td>random salt used to create unique order</td></tr><tr><td>maker</td><td>yes</td><td>string</td><td>maker address (funder)</td></tr><tr><td>signer</td><td>yes</td><td>string</td><td>signing address</td></tr><tr><td>taker</td><td>yes</td><td>string</td><td>taker address (operator)</td></tr><tr><td>tokenId</td><td>yes</td><td>string</td><td>ERC1155 token ID of conditional token being traded</td></tr><tr><td>makerAmount</td><td>yes</td><td>string</td><td>maximum amount maker is willing to spend</td></tr><tr><td>takerAmount</td><td>yes</td><td>string</td><td>minimum amount taker will pay the maker in return</td></tr><tr><td>expiration</td><td>yes</td><td>string</td><td>unix expiration timestamp</td></tr><tr><td>nonce</td><td>yes</td><td>string</td><td>maker’s exchange nonce of the order is associated</td></tr><tr><td>feeRateBps</td><td>yes</td><td>string</td><td>fee rate basis points as required by the operator</td></tr><tr><td>side</td><td>yes</td><td>string</td><td>buy or sell enum index</td></tr><tr><td>signatureType</td><td>yes</td><td>integer</td><td>signature type enum index</td></tr><tr><td>signature</td><td>yes</td><td>string</td><td>hex encoded signature</td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Order types</span></h3>
+<ul>
+<li><strong>FOK</strong>: A Fill-Or-Kill order is an market order to buy (in dollars) or sell (in shares) shares that must be executed immediately in its entirety; otherwise, the entire order will be cancelled.</li>
+<li><strong>FAK</strong>: A Fill-And-Kill order is a market order to buy (in dollars) or sell (in shares) that will be executed immediately for as many shares as are available; any portion not filled at once is cancelled.</li>
+<li><strong>GTC</strong>: A Good-Til-Cancelled order is a limit order that is active until it is fulfilled or cancelled.</li>
+<li><strong>GTD</strong>: A Good-Til-Date order is a type of order that is active until its specified date (UTC seconds timestamp), unless it has already been fulfilled or cancelled. There is a security threshold of one minute. If the order needs to expire in 90 seconds the correct expiration value is: now + 1 minute + 30 seconds</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Response Format</span></h3>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>success</td><td>boolean</td><td>boolean indicating if server-side err (<code>success = false</code>) -&gt; server-side error</td></tr><tr><td>errorMsg</td><td>string</td><td>error message in case of unsuccessful placement (in case <code>success = false</code>, e.g. <code>client-side error</code>, the reason is in <code>errorMsg</code>)</td></tr><tr><td>orderId</td><td>string</td><td>id of order</td></tr><tr><td>orderHashes</td><td>string[]</td><td>hash of settlement transaction order was marketable and triggered a match</td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Insert Error Messages</span></h3>
+<span>If the <code>errorMsg</code> field of the response object from placement is not an empty string, the order was not able to be immediately placed. This might be because of a delay or because of a failure. If the <code>success</code> is not <code>true</code>, then there was an issue placing the order. The following <code>errorMessages</code> are possible:</span>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Error</span></h4>
+<table><thead><tr><th>Error</th><th>Success</th><th>Message</th><th>Description</th></tr></thead><tbody><tr><td>INVALID_ORDER_MIN_TICK_SIZE</td><td>yes</td><td>order is invalid. Price breaks minimum tick size rules</td><td>order price isn’t accurate to correct tick sizing</td></tr><tr><td>INVALID_ORDER_MIN_SIZE</td><td>yes</td><td>order is invalid. Size lower than the minimum</td><td>order size must meet min size threshold requirement</td></tr><tr><td>INVALID_ORDER_DUPLICATED</td><td>yes</td><td>order is invalid. Duplicated. Same order has already been placed, can’t be placed again</td><td></td></tr><tr><td>INVALID_ORDER_NOT_ENOUGH_BALANCE</td><td>yes</td><td>not enough balance / allowance</td><td>funder address doesn’t have sufficient balance or allowance for order</td></tr><tr><td>INVALID_ORDER_EXPIRATION</td><td>yes</td><td>invalid expiration</td><td>expiration field expresses a time before now</td></tr><tr><td>INVALID_ORDER_ERROR</td><td>yes</td><td>could not insert order</td><td>system error while inserting order</td></tr><tr><td>EXECUTION_ERROR</td><td>yes</td><td>could not run the execution</td><td>system error while attempting to execute trade</td></tr><tr><td>ORDER_DELAYED</td><td>no</td><td>order match delayed due to market conditions</td><td>order placement delayed</td></tr><tr><td>DELAYING_ORDER_ERROR</td><td>yes</td><td>error delaying the order</td><td>system error while delaying order</td></tr><tr><td>FOK_ORDER_NOT_FILLED_ERROR</td><td>yes</td><td>order couldn’t be fully filled, FOK orders are fully filled/killed</td><td>FOK order not fully filled so can’t be placed</td></tr><tr><td>MARKET_NOT_READY</td><td>no</td><td>the market is not yet ready to process new orders</td><td>system not accepting orders for market yet</td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Insert Statuses</span></h3>
+<span>When placing an order, a status field is included. The status field provides additional information regarding the order’s state as a result of the placement. Possible values include:</span>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Status</span></h4>
+<table><thead><tr><th>Status</th><th>Description</th></tr></thead><tbody><tr><td>matched</td><td>order placed and matched with an existing resting order</td></tr><tr><td>live</td><td>order placed and resting on the book</td></tr><tr><td>delayed</td><td>order marketable, but subject to matching delay</td></tr><tr><td>unmatched</td><td>order marketable, but failure delaying, placement successful</td></tr></tbody></table>
+<div><div><div><div><button><div>Python</div><div></div></button><button><div>typescript</div></button><button><div>Example Payload</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> OrderArgs, OrderType, PostOrdersArgs</span></span>
+<span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
+<span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> ##This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
+<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
+<span></span>
+<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>## Create and sign a limit order buying 100 YES tokens for 0.50c each</span></span>
+<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
+<span></span>
+<span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
+<span></span>
+<span><span>resp </span><span>=</span><span> client.post_orders([</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order buying 100 YES tokens for 0.50 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"88613172803544318200496156596909968959424174365708473463931555296257475886634"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    ),</span></span>
+<span><span>    PostOrdersArgs(</span></span>
+<span><span>        # Create and sign a limit order selling 200 NO tokens for 0.25 each</span></span>
+<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
+<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
+<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>            token_id</span><span>=</span><span>"93025177978745967226369398316375153283719303181694312089956059680730874301533"</span><span>,</span></span>
+<span><span>        )),</span></span>
+<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
+<span><span>    )</span></span>
+<span><span>])</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
+</code></pre></div></div></div><div></div><div></div></div></div></div></div><div><a><svg><path></path></svg><span>Place Single Order</span></a><a><span>Get Order</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

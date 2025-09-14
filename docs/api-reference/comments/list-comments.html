@@ -1,0 +1,167 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><span>List comments</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://gamma-api.polymarket.com/comments</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>[</span></span>
+<span><span>  {</span></span>
+<span><span>    "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "body"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "parentEntityType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "parentEntityID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>    "parentCommentID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "userAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "replyAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>    "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>    "profile"</span><span>: {</span></span>
+<span><span>      "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "isMod"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "isCreator"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "proxyWallet"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "baseAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "profileImageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "positions"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "tokenId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "positionSize"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>        }</span></span>
+<span><span>      ]</span></span>
+<span><span>    },</span></span>
+<span><span>    "reactions"</span><span>: [</span></span>
+<span><span>      {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "commentID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "reactionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "userAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>        "profile"</span><span>: {</span></span>
+<span><span>          "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "isMod"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isCreator"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "proxyWallet"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "baseAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "profileImageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "positions"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "tokenId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "positionSize"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>            }</span></span>
+<span><span>          ]</span></span>
+<span><span>        }</span></span>
+<span><span>      }</span></span>
+<span><span>    ],</span></span>
+<span><span>    "reportCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>    "reactionCount"</span><span>: </span><span>123</span></span>
+<span><span>  }</span></span>
+<span><span>]</span></span></code></pre></div></div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Comments</div><div><h1>List comments</h1></div></div></header><div><div><div><div><div><div>GET</div><div><div><div><svg></svg></div><div>/</div><div>comments</div></div></div></div><button><span>Try it</span><svg></svg></button></div></div></div><div><div><div><div><div><span>List comments</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://gamma-api.polymarket.com/comments</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>[</span></span>
+<span><span>  {</span></span>
+<span><span>    "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "body"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "parentEntityType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "parentEntityID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>    "parentCommentID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "userAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "replyAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>    "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>    "profile"</span><span>: {</span></span>
+<span><span>      "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "isMod"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "isCreator"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "proxyWallet"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "baseAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "profileImageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "positions"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "tokenId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "positionSize"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>        }</span></span>
+<span><span>      ]</span></span>
+<span><span>    },</span></span>
+<span><span>    "reactions"</span><span>: [</span></span>
+<span><span>      {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "commentID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "reactionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "userAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>        "profile"</span><span>: {</span></span>
+<span><span>          "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "isMod"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isCreator"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "proxyWallet"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "baseAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "profileImageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "positions"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "tokenId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "positionSize"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>            }</span></span>
+<span><span>          ]</span></span>
+<span><span>        }</span></span>
+<span><span>      }</span></span>
+<span><span>    ],</span></span>
+<span><span>    "reportCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>    "reactionCount"</span><span>: </span><span>123</span></span>
+<span><span>  }</span></span>
+<span><span>]</span></span></code></pre></div></div></div></div></div></div></div></div><div><div><div><div><h4>Query Parameters</h4><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>limit</div><div><div><span>integer</span></div></div></div></div></div><div><div>Required range: <code>x &gt;= 0</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>offset</div><div><div><span>integer</span></div></div></div></div></div><div><div>Required range: <code>x &gt;= 0</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>order</div><div><div><span>string</span></div></div></div></div></div><div><div><p>Comma-separated list of fields to order by</p></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>ascending</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>parent_entity_type</div><div><div><span>enum&lt;string&gt;</span></div></div></div></div></div><div><div>Available options:<!-- --> <div><code>Event</code>,<!-- --> </div><div><code>Series</code>,<!-- --> </div><div><code>market</code> </div></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>parent_entity_id</div><div><div><span>integer</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>get_positions</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>holders_only</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div></div><div><div><div><h4>Response</h4><div><div>200 - application/json</div></div></div><div><div><p>List of comments</p></div></div></div><div><div><div><p>The response is of type <code><span>object[]</span></code>.</p></div></div></div></div></div><div><a><svg><path></path></svg><span>Get series by id</span></a><a><span>Get comments by comment id</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

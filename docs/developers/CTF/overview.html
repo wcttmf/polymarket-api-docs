@@ -1,0 +1,55 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Conditional Token Frameworks</div><div><h1>Overview</h1></div></div></header><div></div><div><span>All outcomes on Polymarket are tokenized on the Polygon network. Specifically, Polymarket outcomes shares are binary outcomes (ie “YES” and “NO”) using Gnosis’ Conditional Token Framework (CTF). They are distinct ERC1155 tokens related to a parent condition and backed by the same collateral. More technically, the binary outcome tokens are referred to as “positionIds” in Gnosis’s documentation. “PositionIds” are derived from a collateral token and distinct “collectionIds”. “CollectionIds” are derived from a “parentCollectionId”, (always bytes32(0) in our case) a “conditionId”, and a unique “indexSet”.</span>
+<span>The “indexSet” is a 256 bit array denoting which outcome slots are in an outcome collection; it MUST be a nonempty proper subset of a condition’s outcome slots. In the binary case, which we are interested in, there are two “indexSets”, one for the first outcome and one for the second. The first outcome’s “indexSet” is 0b01 = 1 and the second’s is 0b10 = 2. The parent “conditionId” (shared by both “collectionIds” and therefore “positionIds”) is derived from a “questionId” (a hash of the UMA ancillary data), an “oracle” (the UMA adapter V2), and an “outcomeSlotCount” (always 2 in the binary case). The steps for calculating the ERC1155 token ids (positionIds) is as follows:</span>
+<ol>
+<li>
+<span>Get the conditionId</span>
+<ol>
+<li>Function:<!-- -->
+<ol>
+<li><code>getConditionId(oracle, questionId, outcomeSlotCount)</code></li>
+</ol>
+</li>
+<li>Inputs:<!-- -->
+<ol>
+<li><code>oracle</code>: address - UMA adapter V2</li>
+<li><code>questionId</code>: bytes32 - hash of the UMA ancillary data</li>
+<li><code>outcomeSlotCount</code>: uint - 2 for binary markets</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<span>Get the two collectionIds</span>
+<ol>
+<li>Function:<!-- -->
+<ol>
+<li><code>getCollectionId(parentCollectionId, conditionId, indexSet)</code></li>
+</ol>
+</li>
+<li>Inputs:<!-- -->
+<ol>
+<li><code>parentCollectionId</code>: bytes32 - bytes32(0)</li>
+<li><code>conditionId</code>: bytes32 - the conditionId derived from (1)</li>
+<li><code>indexSet</code>: uint - 1 (0b01) for the first and 2 (0b10) for the second.</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<span>Get the two positionIds</span>
+<ol>
+<li>Function:<!-- -->
+<ol>
+<li><code>getPositionId(collateralToken, collectionId)</code></li>
+</ol>
+</li>
+<li>Inputs:<!-- -->
+<ol>
+<li><code>collateralToken</code>: IERC20 - address of ERC20 token collateral (USDC)</li>
+<li><code>collectionId</code>: bytes32 - the two collectionIds derived from (3)</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<span>Leveraging the relations above, specifically “conditionIds” -&gt; “positionIds” the Gnosis CTF contract allows for “splitting” and “merging” full outcome sets. We explore these actions and provide code examples below.</span></div><div><a><svg><path></path></svg><span>Liquidity Rewards</span></a><a><span>Splitting USDC</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

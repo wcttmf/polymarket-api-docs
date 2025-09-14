@@ -1,0 +1,1195 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><span>List events (paginated)</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://gamma-api.polymarket.com/events/pagination</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "data"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "creationDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "endDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "liquidity"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "openInterest"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "sortBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "category"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "subcategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "published_at"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "competitive"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1wk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1mo"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1yr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "featuredImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "disqusThread"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "parentEvent"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "enableOrderBook"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "liquidityAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "liquidityClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "negRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "negRiskMarketID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "negRiskFeeBips"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "commentCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "imageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "iconOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "featuredImageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "subEvents"</span><span>: [</span></span>
+<span><span>        "&lt;string&gt;"</span></span>
+<span><span>      ],</span></span>
+<span><span>      "markets"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "question"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "conditionId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "twitterCardImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "endDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "category"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ammType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "liquidity"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sponsorName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sponsorImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "xAxisValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "yAxisValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "denominationToken"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "fee"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "lowerBound"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "upperBound"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomes"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomePrices"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "volume"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "formatType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "lowerBoundDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "upperBoundDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketMakerAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "closedTime"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "wideFormat"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "mailchimpTag"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "resolvedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketGroup"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "groupItemTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "groupItemThreshold"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "questionID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaEndDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "enableOrderBook"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "orderPriceMinTickSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "orderMinSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "umaResolutionStatus"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "curationOrder"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeNum"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityNum"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "endDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "startDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaEndDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "hasReviewedDates"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "readyForCron"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1mo"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "gameStartTime"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "secondsDelay"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "clobTokenIds"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "disqusThread"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "shortOutcomes"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "teamAID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "teamBID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaBond"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaReward"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "fpmmLive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "volume24hrAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wkAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1moAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yrAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume24hrClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wkClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1moClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yrClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "makerBaseFee"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "takerBaseFee"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "customLiveness"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "acceptingOrders"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "notificationsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "score"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "imageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "iconOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "events"</span><span>: [</span></span>
+<span><span>            {}</span></span>
+<span><span>          ],</span></span>
+<span><span>          "categories"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "tags"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "creator"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ready"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "funded"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "pastSlugs"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "readyTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "fundedTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "acceptingOrdersTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "competitive"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "rewardsMinSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "rewardsMaxSpread"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "spread"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "automaticallyResolved"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "oneDayPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneHourPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneWeekPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneMonthPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneYearPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "lastTradePrice"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "bestBid"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "bestAsk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "automaticallyActive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "clearBookOnStart"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "chartColor"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "seriesColor"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "showGmpSeries"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "showGmpOutcome"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "manualActivation"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "negRiskOther"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "gameId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "groupItemRange"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sportsMarketType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "line"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "umaResolutionStatuses"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "pendingDeployment"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "deploying"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "deployingTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "scheduledDeploymentTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "rfqEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "eventStartTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "series"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "seriesType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "recurrence"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "templateVariables"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "competitive"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidity"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "pythTokenID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "cgAssetName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "score"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "events"</span><span>: [</span></span>
+<span><span>            {}</span></span>
+<span><span>          ],</span></span>
+<span><span>          "collections"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "collectionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "tags"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "headerImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "imageOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              },</span></span>
+<span><span>              "iconOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              },</span></span>
+<span><span>              "headerImageOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              }</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "categories"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "tags"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "commentCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "chats"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "endTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ]</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "categories"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "collections"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "collectionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "tags"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "headerImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "imageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "iconOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "headerImageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          }</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "tags"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "cyom"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "closedTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "showAllOutcomes"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "showMarketImages"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "automaticallyResolved"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "enableNegRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "automaticallyActive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "eventDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "eventWeek"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "seriesSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "score"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "elapsed"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "period"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "ended"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "finishedTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "gmpChartMode"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "eventCreators"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorHandle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorUrl"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "tweetCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "chats"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "endTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "featuredOrder"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "estimateValue"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "cantEstimate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "estimatedValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "templates"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "marketTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "negRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "sortBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "showMarketImages"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "seriesSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomes"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "spreadsMainLine"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "totalsMainLine"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "carouselMap"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "pendingDeployment"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "deploying"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "deployingTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "scheduledDeploymentTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "gameStatus"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "pagination"</span><span>: {</span></span>
+<span><span>    "hasMore"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>    "totalResults"</span><span>: </span><span>123</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span></code></pre></div></div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Events</div><div><h1>List events (paginated)</h1></div></div></header><div><div><div><div><div><div>GET</div><div><div><div><svg></svg></div><div>/</div><div>events</div><div>/</div><div>pagination</div></div></div></div><button><span>Try it</span><svg></svg></button></div></div></div><div><div><div><div><div><span>List events (paginated)</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://gamma-api.polymarket.com/events/pagination</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "data"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "creationDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "endDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "liquidity"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "openInterest"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "sortBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "category"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "subcategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "published_at"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "competitive"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1wk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1mo"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "volume1yr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "featuredImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "disqusThread"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "parentEvent"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "enableOrderBook"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "liquidityAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "liquidityClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "negRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "negRiskMarketID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "negRiskFeeBips"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "commentCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "imageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "iconOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "featuredImageOptimized"</span><span>: {</span></span>
+<span><span>        "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      },</span></span>
+<span><span>      "subEvents"</span><span>: [</span></span>
+<span><span>        "&lt;string&gt;"</span></span>
+<span><span>      ],</span></span>
+<span><span>      "markets"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "question"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "conditionId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "twitterCardImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "endDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "category"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ammType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "liquidity"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sponsorName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sponsorImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "xAxisValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "yAxisValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "denominationToken"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "fee"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "lowerBound"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "upperBound"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomes"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomePrices"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "volume"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "formatType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "lowerBoundDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "upperBoundDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketMakerAddress"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "closedTime"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "wideFormat"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "mailchimpTag"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "resolvedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "marketGroup"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "groupItemTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "groupItemThreshold"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "questionID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaEndDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "enableOrderBook"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "orderPriceMinTickSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "orderMinSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "umaResolutionStatus"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "curationOrder"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeNum"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityNum"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "endDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "startDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaEndDateIso"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "hasReviewedDates"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "readyForCron"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1mo"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "gameStartTime"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "secondsDelay"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "clobTokenIds"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "disqusThread"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "shortOutcomes"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "teamAID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "teamBID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaBond"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "umaReward"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "fpmmLive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "volume24hrAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wkAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1moAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yrAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume24hrClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1wkClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1moClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume1yrClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volumeClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityAmm"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidityClob"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "makerBaseFee"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "takerBaseFee"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "customLiveness"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "acceptingOrders"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "notificationsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "score"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "imageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "iconOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "events"</span><span>: [</span></span>
+<span><span>            {}</span></span>
+<span><span>          ],</span></span>
+<span><span>          "categories"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "tags"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "creator"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ready"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "funded"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "pastSlugs"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "readyTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "fundedTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "acceptingOrdersTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "competitive"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "rewardsMinSize"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "rewardsMaxSpread"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "spread"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "automaticallyResolved"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "oneDayPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneHourPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneWeekPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneMonthPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "oneYearPriceChange"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "lastTradePrice"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "bestBid"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "bestAsk"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "automaticallyActive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "clearBookOnStart"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "chartColor"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "seriesColor"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "showGmpSeries"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "showGmpOutcome"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "manualActivation"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "negRiskOther"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "gameId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "groupItemRange"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "sportsMarketType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "line"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "umaResolutionStatuses"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "pendingDeployment"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "deploying"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "deployingTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "scheduledDeploymentTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "rfqEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "eventStartTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "series"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "seriesType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "recurrence"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "templateVariables"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "competitive"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "volume24hr"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "volume"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "liquidity"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "startDate"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "pythTokenID"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "cgAssetName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "score"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "events"</span><span>: [</span></span>
+<span><span>            {}</span></span>
+<span><span>          ],</span></span>
+<span><span>          "collections"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "collectionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "tags"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "headerImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "imageOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              },</span></span>
+<span><span>              "iconOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              },</span></span>
+<span><span>              "headerImageOptimized"</span><span>: {</span></span>
+<span><span>                "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>                "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>                "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>                "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>              }</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "categories"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "tags"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>              "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>            }</span></span>
+<span><span>          ],</span></span>
+<span><span>          "commentCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "chats"</span><span>: [</span></span>
+<span><span>            {</span></span>
+<span><span>              "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "channelImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>              "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>              "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>              "endTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>            }</span></span>
+<span><span>          ]</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "categories"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "parentCategory"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "collections"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "ticker"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "title"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "subtitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "collectionType"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "tags"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "image"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "icon"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "headerImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "layout"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "active"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "closed"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "archived"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "new"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "featured"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "restricted"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isTemplate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "templateVariables"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "commentsEnabled"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "imageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "iconOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          },</span></span>
+<span><span>          "headerImageOptimized"</span><span>: {</span></span>
+<span><span>            "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageUrlOptimized"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "imageSizeKbSource"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageSizeKbOptimized"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "imageOptimizedComplete"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>            "imageOptimizedLastUpdated"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relID"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>            "field"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>            "relname"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>          }</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "tags"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "label"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "slug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "forceShow"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "publishedAt"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "updatedBy"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "forceHide"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "isCarousel"</span><span>: </span><span>true</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "cyom"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "closedTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "showAllOutcomes"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "showMarketImages"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "automaticallyResolved"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "enableNegRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "automaticallyActive"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "eventDate"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "eventWeek"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "seriesSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "score"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "elapsed"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "period"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "ended"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "finishedTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "gmpChartMode"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "eventCreators"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorHandle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorUrl"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "creatorImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "createdAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "updatedAt"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "tweetCount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "chats"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelId"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelName"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "channelImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "live"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "startTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>          "endTime"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "featuredOrder"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "estimateValue"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "cantEstimate"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "estimatedValue"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "templates"</span><span>: [</span></span>
+<span><span>        {</span></span>
+<span><span>          "id"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "eventImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "marketTitle"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "description"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "resolutionSource"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "negRisk"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "sortBy"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "showMarketImages"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>          "seriesSlug"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>          "outcomes"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>        }</span></span>
+<span><span>      ],</span></span>
+<span><span>      "spreadsMainLine"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "totalsMainLine"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>      "carouselMap"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>      "pendingDeployment"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "deploying"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>      "deployingTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "scheduledDeploymentTimestamp"</span><span>: </span><span>"2023-11-07T05:31:56Z"</span><span>,</span></span>
+<span><span>      "gameStatus"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "pagination"</span><span>: {</span></span>
+<span><span>    "hasMore"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>    "totalResults"</span><span>: </span><span>123</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span></code></pre></div></div></div></div></div></div></div></div><div><div><div><div><h4>Query Parameters</h4><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>limit</div><div><div><span>integer</span></div></div></div></div></div><div><div>Required range: <code>x &gt;= 0</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>offset</div><div><div><span>integer</span></div></div></div></div></div><div><div>Required range: <code>x &gt;= 0</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>order</div><div><div><span>string</span></div></div></div></div></div><div><div><p>Comma-separated list of fields to order by</p></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>ascending</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>include_chat</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>include_template</div><div><div><span>boolean</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>recurrence</div><div><div><span>string</span></div></div></div></div></div><div></div></div></div></div><div><div><div><h4>Response</h4><div><div>200 - application/json</div></div></div><div><div><p>Events with pagination</p></div></div></div><div><div><div><p>The response is of type <code><span>object</span></code>.</p></div></div></div></div></div><div><a><svg><path></path></svg><span>List events</span></a><a><span>Get event by id</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

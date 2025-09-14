@@ -1,0 +1,43 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><span>Get order book summary</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://clob.polymarket.com/book</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>404</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "market"</span><span>: </span><span>"0x1b6f76e5b8587ee896c35847e12d11e75290a8c3934c5952e8a9d6e4c6f03cfa"</span><span>,</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"1234567890"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"2023-10-01T12:00:00Z"</span><span>,</span></span>
+<span><span>  "hash"</span><span>: </span><span>"0xabc123def456..."</span><span>,</span></span>
+<span><span>  "bids"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"1800.50"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"10.5"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "asks"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"1800.50"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"10.5"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "min_order_size"</span><span>: </span><span>"0.001"</span><span>,</span></span>
+<span><span>  "tick_size"</span><span>: </span><span>"0.01"</span><span>,</span></span>
+<span><span>  "neg_risk"</span><span>: </span><span>false</span></span>
+<span><span>}</span></span></code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Orderbook</div><div><h1>Get order book summary</h1></div></div><div><p>Retrieves the order book summary for a specific token</p></div></header><div><div><div><div><div><div>GET</div><div><div><div><svg></svg></div><div>/</div><div>book</div></div></div></div><button><span>Try it</span><svg></svg></button></div></div></div><div><div><div><div><div><span>Get order book summary</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://clob.polymarket.com/book</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>404</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "market"</span><span>: </span><span>"0x1b6f76e5b8587ee896c35847e12d11e75290a8c3934c5952e8a9d6e4c6f03cfa"</span><span>,</span></span>
+<span><span>  "asset_id"</span><span>: </span><span>"1234567890"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"2023-10-01T12:00:00Z"</span><span>,</span></span>
+<span><span>  "hash"</span><span>: </span><span>"0xabc123def456..."</span><span>,</span></span>
+<span><span>  "bids"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"1800.50"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"10.5"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "asks"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "price"</span><span>: </span><span>"1800.50"</span><span>,</span></span>
+<span><span>      "size"</span><span>: </span><span>"10.5"</span></span>
+<span><span>    }</span></span>
+<span><span>  ],</span></span>
+<span><span>  "min_order_size"</span><span>: </span><span>"0.001"</span><span>,</span></span>
+<span><span>  "tick_size"</span><span>: </span><span>"0.01"</span><span>,</span></span>
+<span><span>  "neg_risk"</span><span>: </span><span>false</span></span>
+<span><span>}</span></span></code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div></div><div><div><div><div><h4>Query Parameters</h4><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>token_id</div><div><div><span>string</span></div><div>required</div></div></div></div></div><div><div><p>The unique identifier for the token</p></div></div></div></div></div><div><div><div><h4>Response</h4><div><div><div><button><div><span>200</span><svg><path></path></svg></div></button></div><div><button><div><span>application/json</span></div></button></div></div></div></div><div><div><p>Successful response</p></div></div></div><div><div><div><p>The response is of type <code><span>object</span></code>.</p></div></div></div></div></div><div><a><svg><path></path></svg><span>Authentication</span></a><a><span>Get multiple order books summaries by request</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

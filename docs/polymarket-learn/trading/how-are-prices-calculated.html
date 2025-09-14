@@ -1,0 +1,22 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>Initial Price</a></li><li><a>Future Price</a></li><li><a>Prices = Probabilities</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Markets</div><div><h1>How Are Prices Calculated?</h1></div></div><div><p>The prices probabilities displayed on Polymarket are the midpoint of the bid-ask spread in the orderbook.</p></div></header><div></div><div><h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Initial Price</span></h2>
+<ul>
+<li>
+<span>When a market is created, there are initially zero shares and no pre-defined prices or odds.</span>
+</li>
+<li>
+<span>Market makers (a fancy term for traders placing limit orders) interested in buying YES or NO shares can place <a>Limit Orders</a> at the price they’re willing to pay</span>
+</li>
+<li>
+<span>When offers for the YES and NO side equal $1.00, the order is “matched” and that $1.00 is converted into 1 YES and 1 NO share, each going to their respective buyers.</span>
+</li>
+</ul>
+<span>For example, if you place a limit order at $0.60 for YES, that order is matched when someone places a NO order at $0.40. <em>This becomes the initial market price.</em></span>
+<!-- -->
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Future Price</span></h2>
+<span>The prices displayed on Polymarket are the midpoint of the bid-ask spread in the orderbook — unless that spread is over $0.10, in which case the last traded price is used.</span>
+<span>Like the stock market, prices on Polymarket are a function of realtime supply &amp; demand.</span>
+<!-- -->
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Prices = Probabilities</span></h3>
+<span>In the market below, the probability of 37% is the midpoint between the 34¢ bid and 40¢ ask. If the bid-ask spread is wider than 10¢, the probability is shown as the last traded price.</span>
+<div><div><div></div><div><img/></div><div></div></div></div>
+<div><div><svg><path></path></svg></div><div>You may not be able to buy shares at the displayed probability / price because there is a bid-ask spread. In the above example, a trader wanting to buy shares would pay 40¢ for up to 4,200 shares, after which the price would rise to 43¢.</div></div></div><div><a><svg><path></path></svg><span>How Are Markets Created?</span></a><a><span>How Are Prediction Markets Resolved?</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

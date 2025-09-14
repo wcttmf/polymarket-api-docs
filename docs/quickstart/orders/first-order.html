@@ -1,0 +1,66 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>In addition to detailed comments in the code snippet, here are some more tips to help you get started.</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Developer Quickstart</div><div><h1>Your First Order</h1></div></div></header><div></div><div><span>Placing your first order using one of our two Clients is relatively straightforward.</span>
+<span>For Python: <code>pip install py-clob-client</code>.</span>
+<span>For Typescript: <code>npm install polymarket/clob-client</code> &amp; <code>npm install ethers</code>.</span>
+<span>After installing one of those you will be able to run the below code. Take the time to fill in the constants at the top and ensure you’re using the proper signature type based on your login method.
+<div><div><svg><path></path></svg></div><div>Many additional examples for the Typescript and Python clients are available <a>here(TS)</a> and <a>here(Python)</a> .</div></div></span>
+<div><div><div><button><div>Python First Trade</div><div></div></button><button><div>Typescript First Trade</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
+<span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> OrderArgs, OrderType</span></span>
+<span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
+<span></span>
+<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> #This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
+<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
+<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
+<span></span>
+<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
+<span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
+<span></span>
+<span><span>## Create and sign a limit order buying 5 tokens for 0.010c each</span></span>
+<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
+<span></span>
+<span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
+<span></span>
+<span><span>order_args </span><span>=</span><span> OrderArgs(</span></span>
+<span><span>    price</span><span>=</span><span>0.01</span><span>,</span></span>
+<span><span>    size</span><span>=</span><span>5.0</span><span>,</span></span>
+<span><span>    side</span><span>=</span><span>BUY</span><span>,</span></span>
+<span><span>    token_id</span><span>=</span><span>""</span><span>, </span><span>#Token ID you want to purchase goes here. </span></span>
+<span><span>)</span></span>
+<span><span>signed_order </span><span>=</span><span> client.create_order(order_args)</span></span>
+<span></span>
+<span><span>## GTC(Good-Till-Cancelled) Order</span></span>
+<span><span>resp </span><span>=</span><span> client.post_order(signed_order, OrderType.</span><span>GTC</span><span>)</span></span>
+<span><span>print</span><span>(resp)</span></span>
+<span></span>
+</code></pre></div></div><div><button><svg><circle></circle><circle></circle><circle></circle></svg>See all 38 lines</button></div></div><div></div></div></div>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>In addition to detailed comments in the code snippet, here are some more tips to help you get started.</span></h4>
+<ul>
+<li>See the Python example for details on the proper way to initialize a Py-Clob-Client depending on your wallet type. Three exhaustive examples are given. If using a MetaMask wallet or EOA please see the resources <a>here</a>, for instructions on setting allowances.</li>
+<li>When buying into a market you purchase a “Token” that token represents either a Yes or No outcome of the event. To easily get required token pairs for a given event we have provided an interactive endpoint <a>here</a>.</li>
+<li>Common pitfalls:<!-- -->
+<ul>
+<li>Negrisk Markets require an additional flag in the OrderArgs <code>negrisk=False </code></li>
+<li><code>invalid signature</code> error, likely due to one of the following.<!-- -->
+<ul>
+<li>Incorrect Funder and or Private Key</li>
+<li>Incorrect NegRisk flag in your order arguments</li>
+</ul>
+</li>
+<li><code>not enough balance / allowance</code>.<!-- -->
+<ul>
+<li>Not enough USDC to perform the trade. See the formula at the bottom of <a>this</a> page for details.</li>
+<li>If using Metamask / WEB3 wallet go <a>here</a>, for instructions on setting allowances.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></div><div><a><svg><path></path></svg><span>Endpoints</span></a><a><span>CLOB Introduction</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

@@ -1,0 +1,50 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>UMA Optimistic Oracle Integration</a></li><li><a>Overview</a></li><li><a>Clarifications</a></li><li><a>Resolution Process</a></li><li><a>Actions</a></li><li><a>Possible Flows</a></li><li><a>Deployed Addresses</a></li><li><a>v3.0</a></li><li><a>v2.0</a></li><li><a>v1.0</a></li><li><a>Additional Resources</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Resolution</div><div><h1>Resolution</h1></div></div></header><div></div><div><h1><div><a>​<div><svg><path></path></svg></div></a></div><span>UMA Optimistic Oracle Integration</span></h1>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Overview</span></h2>
+<span>Polymarket leverages UMA’s Optimistic Oracle (OO) to resolve arbitrary questions, permissionlessly. From <a>UMA’s docs</a>:</span>
+<span>“UMA’s Optimistic Oracle allows contracts to quickly request and receive data information … The Optimistic Oracle acts as a generalized escalation game between contracts that initiate a price request and UMA’s dispute resolution system known as the Data Verification Mechanism (DVM). Prices proposed by the Optimistic Oracle will not be sent to the DVM unless it is disputed. If a dispute is raised, a request is sent to the DVM. All contracts built on UMA use the DVM as a backstop to resolve disputes. Disputes sent to the DVM will be resolved within a few days — after UMA tokenholders vote on what the correct outcome should have been.”</span>
+<span>To allow CTF markets to be resolved via the OO, Polymarket developed a custom adapter contract called <code>UmaCtfAdapter</code> that provides a way for the two contract systems to interface.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Clarifications</span></h2>
+<span>Recent versions (v2+) of the <code>UmaCtfAdapter</code> also include a bulletin board feature that allows market creators to issue “clarifications”. Questions that allow updates will include the sentence in their ancillary data:</span>
+<span>“Updates made by the question creator via the bulletin board on 0x6A5D0222186C0FceA7547534cC13c3CFd9b7b6A4F74 should be considered. In summary, clarifications that do not impact the question’s intent should be considered.”</span>
+<span>Where the <a>transaction</a> reference outlining what outlining should be considered.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Resolution Process</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Actions</span></h3>
+<ul>
+<li>
+<span><strong>Initiate</strong> - Binary CTF markets are initialized via the <code>UmaCtfAdapter</code>’s <code>initialize()</code> function. This stores the question parameters on the contract, prepares the CTF and requests a price for a question from the OO. It returns a <code>questionID</code> that is also used to reference on the <code>UmaCtfAdapter</code>. The caller provides:</span>
+<ol>
+<li><code>ancillaryData</code> - data used to resolve a question (i.e the question + clarifications)</li>
+<li><code>rewardToken</code> - ERC20 token address used for payment of rewards and fees</li>
+<li><code>reward</code> - Reward amount offered to a successful proposer. The caller must have set allowance so that the contract can pull this reward in.</li>
+<li><code>proposalBond</code> - Bond required to be posted by OO proposers/disputers. If 0, the default OO bond is used.</li>
+<li><code>liveness</code> - UMA liveness period in seconds. If 0, the default liveness period is used.</li>
+</ol>
+</li>
+<li>
+<span><strong>Propose Price</strong> - Anyone can then propose a price to the question on the OO. To do this they must post the <code>proposalBond</code>. The liveness period begins after a price is proposed.</span>
+</li>
+<li>
+<span><strong>Dispute</strong> - Anyone that disagrees with the proposed price has the opportunity to dispute the price by posting a counter bond via the OO, this proposed will now be escalated to the DVM for a voter-wide vote.</span>
+</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Possible Flows</span></h3>
+<span>When the first proposed price is disputed for a <code>questionID</code> on the adapter, a callback is made and posted as the reward for this new proposal. This means a second <code>questionID</code>, making a new <code>questionID</code> to the OO (the reward is returned before the callback is made and posted as the reward for this new proposal). This allows for a second round of resolution, and correspondingly a second dispute is required for it to go to the DVM. The thinking behind this is to doubles the cost of a potential griefing vector (two disputes are required just one) and also allows far-fetched (incorrect) first price proposals to not delay the resolution. As such there are two possible flows:</span>
+<ul>
+<li><strong>Initialize (CTFAdapter) -&gt; Propose (OO) -&gt; Resolve (CTFAdapter)</strong></li>
+<li><strong>Initialize (CTFAdaptor) -&gt; Propose (OO) -&gt; Challenge (OO) -&gt; Propose (OO) -&gt; Resolve (CTFAdaptor)</strong></li>
+<li><strong>Initialize (CTFAdaptor) -&gt; Propose (OO) -&gt; Challenge (OO) -&gt; Propose (OO) -&gt; Challenge (CtfAdapter) -&gt; Resolve (CTFAdaptor)</strong></li>
+</ul>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Deployed Addresses</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>v3.0</span></h3>
+<table><thead><tr><th>Network</th><th>Address</th></tr></thead><tbody><tr><td>Polygon Mainnet</td><td><a>0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d</a></td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>v2.0</span></h3>
+<table><thead><tr><th>Network</th><th>Address</th></tr></thead><tbody><tr><td>Polygon Mainnet</td><td><a>0x6A9D0222186C0FceA7547534cC13c3CFd9b7b6A4F74</a></td></tr></tbody></table>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>v1.0</span></h3>
+<table><thead><tr><th>Network</th><th>Address</th></tr></thead><tbody><tr><td>Polygon Mainnet</td><td><a>0xC8B122858a4EF82C2d4eE2E6A276C719e692995130</a></td></tr></tbody></table>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Additional Resources</span></h2>
+<ul>
+<li><a>Audit</a></li>
+<li><a>Source Code</a></li>
+<li><a>UMA Documentation</a></li>
+<li><a>UMA Oracle Portal</a></li>
+</ul></div><div><a><svg><path></path></svg><span>Overview</span></a><a><span>Liquidity Rewards</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
