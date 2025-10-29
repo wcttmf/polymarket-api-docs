@@ -49,58 +49,7 @@
 <span><span>])</span></span>
 <span><span>print</span><span>(resp)</span></span>
 <span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
-</code></pre></span></div></div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Order Manipulation</div><div><h1>Place Multiple Orders (Batching)</h1></div></div><div><p>Instructions for placing multiple orders(Batch)</p></div></header><div><div><div><div><div><div><button><div>Python</div><div></div></button><button><div>typescript</div></button><button><div>Example Payload</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><span><pre><code><span><span>from</span><span> py_clob_client.client </span><span>import</span><span> ClobClient</span></span>
-<span><span>from</span><span> py_clob_client.clob_types </span><span>import</span><span> OrderArgs, OrderType, PostOrdersArgs</span></span>
-<span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
-<span></span>
-<span></span>
-<span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
-<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> ##This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
-<span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
-<span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
-<span></span>
-<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
-<span></span>
-<span></span>
-<span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
-<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>1</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
-<span></span>
-<span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
-<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
-<span></span>
-<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
-<span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
-<span></span>
-<span><span>## Create and sign a limit order buying 100 YES tokens for 0.50c each</span></span>
-<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
-<span></span>
-<span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
-<span></span>
-<span><span>resp </span><span>=</span><span> client.post_orders([</span></span>
-<span><span>    PostOrdersArgs(</span></span>
-<span><span>        # Create and sign a limit order buying 100 YES tokens for 0.50 each</span></span>
-<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
-<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
-<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
-<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
-<span><span>            token_id</span><span>=</span><span>"88613172803544318200496156596909968959424174365708473463931555296257475886634"</span><span>,</span></span>
-<span><span>        )),</span></span>
-<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
-<span><span>    ),</span></span>
-<span><span>    PostOrdersArgs(</span></span>
-<span><span>        # Create and sign a limit order selling 200 NO tokens for 0.25 each</span></span>
-<span><span>        order</span><span>=</span><span>client.create_order(OrderArgs(</span></span>
-<span><span>            price</span><span>=</span><span>0.01</span><span>,</span></span>
-<span><span>            size</span><span>=</span><span>5</span><span>,</span></span>
-<span><span>            side</span><span>=</span><span>BUY</span><span>,</span></span>
-<span><span>            token_id</span><span>=</span><span>"93025177978745967226369398316375153283719303181694312089956059680730874301533"</span><span>,</span></span>
-<span><span>        )),</span></span>
-<span><span>        orderType</span><span>=</span><span>OrderType.</span><span>GTC</span><span>,  </span><span># Good 'Til Cancelled</span></span>
-<span><span>    )</span></span>
-<span><span>])</span></span>
-<span><span>print</span><span>(resp)</span></span>
-<span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
-</code></pre></span></div></div></div><div></div><div></div></div></div></div></div></div><div><div><div><svg><path></path></svg></div><div> This endpoint requires a L2 Header </div></div>
+</code></pre></span></div></div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Order Manipulation</div><div><h1>Place Multiple Orders (Batching)</h1></div></div><div><p>Instructions for placing multiple orders(Batch)</p></div></header><div><div><div><svg><path></path></svg></div><div> This endpoint requires a L2 Header </div></div>
 <span>Polymarket’s CLOB supports batch orders, allowing you to place up to <code>15</code> orders in a single request. Before using this feature, make sure you’re comfortable placing a single order first. You can find the documentation for that <a>here.</a></span>
 <span><strong>HTTP REQUEST</strong></span>
 <span><code>POST /&lt;clob-endpoint&gt;/orders</code></span>
@@ -178,4 +127,4 @@
 <span><span>])</span></span>
 <span><span>print</span><span>(resp)</span></span>
 <span><span>print</span><span>(</span><span>"Done!"</span><span>)</span></span>
-</code></pre></div></div></div><div></div><div></div></div></div></div></div><div><a><svg><path></path></svg><span>Place Single Order</span></a><a><span>Get Order</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
+</code></pre></div></div></div><div></div><div></div></div></div></div></div><div><a><svg><path></path></svg><span>Place Single Order</span></a><a><span>Get Order</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

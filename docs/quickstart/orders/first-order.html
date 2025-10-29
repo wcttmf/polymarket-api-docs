@@ -1,4 +1,4 @@
-<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><svg><path></path><path></path><path></path></svg><span>On this page</span></div><ul><li><a>In addition to detailed comments in the code snippet, here are some more tips to help you get started.</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Developer Quickstart</div><div><h1>Your First Order</h1></div></div></header><div></div><div><span>Placing your first order using one of our two Clients is relatively straightforward.</span>
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><button><svg><path></path><path></path><path></path></svg><span>On this page</span></button><ul><li><a>In addition to detailed comments in the code snippet, here are some more tips to help you get started.</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Developer Quickstart</div><div><h1>Your First Order</h1></div></div></header><div><span>Placing your first order using one of our two Clients is relatively straightforward.</span>
 <span>For Python: <code>pip install py-clob-client</code>.</span>
 <span>For Typescript: <code>npm install polymarket/clob-client</code> &amp; <code>npm install ethers</code>.</span>
 <span>After installing one of those you will be able to run the below code. Take the time to fill in the constants at the top and ensure you’re using the proper signature type based on your login method.
@@ -8,11 +8,11 @@
 <span><span>from</span><span> py_clob_client.order_builder.constants </span><span>import</span><span> BUY</span></span>
 <span></span>
 <span><span>host: </span><span>str</span><span> =</span><span> "https://clob.polymarket.com"</span></span>
-<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> #This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Application</span></span>
+<span><span>key: </span><span>str</span><span> =</span><span> ""</span><span> #This is your Private Key. Export from https://reveal.magic.link/polymarket or from your Web3 Extension</span></span>
 <span><span>chain_id: </span><span>int</span><span> =</span><span> 137</span><span> #No need to adjust this</span></span>
 <span><span>POLYMARKET_PROXY_ADDRESS</span><span>: </span><span>str</span><span> =</span><span> ''</span><span> #This is the address listed below your profile picture when using the Polymarket site.</span></span>
 <span></span>
-<span><span>#Select from the following 3 initialization options to matches your login method, and remove any unused lines so only one client is initialized.</span></span>
+<span><span>#Select from the following 3 initialization options to match your login method, and remove any unused lines so only one client is initialized.</span></span>
 <span></span>
 <span></span>
 <span><span>### Initialization of a client using a Polymarket Proxy associated with an Email/Magic account. If you login with your email use this example.</span></span>
@@ -21,11 +21,11 @@
 <span><span>### Initialization of a client using a Polymarket Proxy associated with a Browser Wallet(Metamask, Coinbase Wallet, etc)</span></span>
 <span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id, </span><span>signature_type</span><span>=</span><span>2</span><span>, </span><span>funder</span><span>=</span><span>POLYMARKET_PROXY_ADDRESS</span><span>)</span></span>
 <span></span>
-<span><span>### Initialization of a client that trades directly from an EOA. </span></span>
+<span><span>### Initialization of a client that trades directly from an EOA. (If you don't know what this means, you're not using it)</span></span>
 <span><span>client </span><span>=</span><span> ClobClient(host, </span><span>key</span><span>=</span><span>key, </span><span>chain_id</span><span>=</span><span>chain_id)</span></span>
 <span></span>
 <span><span>## Create and sign a limit order buying 5 tokens for 0.010c each</span></span>
-<span><span>#Refer to the Markets API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/get-markets</span></span>
+<span><span>#Refer to the API documentation to locate a tokenID: https://docs.polymarket.com/developers/gamma-markets-api/fetch-markets-guide</span></span>
 <span></span>
 <span><span>client.set_api_creds(client.create_or_derive_api_creds()) </span></span>
 <span></span>
@@ -33,7 +33,7 @@
 <span><span>    price</span><span>=</span><span>0.01</span><span>,</span></span>
 <span><span>    size</span><span>=</span><span>5.0</span><span>,</span></span>
 <span><span>    side</span><span>=</span><span>BUY</span><span>,</span></span>
-<span><span>    token_id</span><span>=</span><span>""</span><span>, </span><span>#Token ID you want to purchase goes here. </span></span>
+<span><span>    token_id</span><span>=</span><span>""</span><span>, </span><span>#Token ID you want to purchase goes here. Example token: 114304586861386186441621124384163963092522056897081085884483958561365015034812 ( Xi Jinping out in 2025, YES side )</span></span>
 <span><span>)</span></span>
 <span><span>signed_order </span><span>=</span><span> client.create_order(order_args)</span></span>
 <span></span>
@@ -63,4 +63,4 @@
 </li>
 </ul>
 </li>
-</ul></div><div><a><svg><path></path></svg><span>Endpoints</span></a><a><span>CLOB Introduction</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
+</ul></div><div><a><svg><path></path></svg><span>Developer Quickstart</span></a><a><span>Glossary</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

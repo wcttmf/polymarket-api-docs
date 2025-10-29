@@ -1,0 +1,85 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><button><svg><path></path><path></path><path></path></svg><span>On this page</span></button><ul><li><a>Overview</a></li><li><a>Connection Details</a></li><li><a>Authentication</a></li><li><a>Connection Management</a></li><li><a>Available Subscription Types</a></li><li><a>Message Structure</a></li><li><a>Subscription Management</a></li><li><a>Subscribe to Topics</a></li><li><a>Unsubscribe from Topics</a></li><li><a>Error Handling</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Real Time Data Stream</div><div><h1>Real Time Data Socket</h1></div></div></header><div><h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Overview</span></h2>
+<span>The Polymarket Real-Time Data Socket (RTDS) is a WebSocket-based streaming service that provides real-time updates for various Polymarket data streams. The service allows clients to subscribe to multiple data feeds simultaneously and receive live updates as events occur on the platform.</span>
+<div><div><svg><path></path></svg></div><div>Polymarket provides a Typescript client for interacting with this streaming service. <a>Download and view it’s documentation here</a></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Connection Details</span></h3>
+<ul>
+<li><strong>WebSocket URL</strong>: <code>wss://ws-live-data.polymarket.com</code></li>
+<li><strong>Protocol</strong>: WebSocket</li>
+<li><strong>Data Format</strong>: JSON</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Authentication</span></h3>
+<span>The RTDS supports two types of authentication depending on the subscription type:</span>
+<ol>
+<li>
+<span><strong>CLOB Authentication</strong>: Required for certain trading-related subscriptions</span>
+<ul>
+<li><code>key</code>: API key</li>
+<li><code>secret</code>: API secret</li>
+<li><code>passphrase</code>: API passphrase</li>
+</ul>
+</li>
+<li>
+<span><strong>Gamma Authentication</strong>: Required for user-specific data</span>
+<ul>
+<li><code>address</code>: User wallet address</li>
+</ul>
+</li>
+</ol>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Connection Management</span></h3>
+<span>The WebSocket connection supports:</span>
+<ul>
+<li><strong>Dynamic Subscriptions</strong>: Without disconnecting from the socket users can add, remove and modify topics and filters they are subscribed to.</li>
+<li><strong>Ping/Pong</strong>: You should send PING messages (every 5 seconds ideally) to maintain connection</li>
+</ul>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Available Subscription Types</span></h2>
+<div><div><svg><path></path></svg></div><div>Although this connection technically supports additional activity and subscription types, they are not fully supported at this time. Users are free to use them but there may be some unexpected behavior.</div></div>
+<span>The RTDS currently supports the following subscription types:</span>
+<ol>
+<li><strong><a>Crypto Prices</a></strong> - Real-time cryptocurrency price updates</li>
+<li><strong><a>Comments</a></strong> - Comment-related events including reactions</li>
+</ol>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Message Structure</span></h2>
+<span>All messages received from the WebSocket follow this structure:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"string"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"string"</span><span>, </span></span>
+<span><span>  "timestamp"</span><span>: </span><span>"number"</span><span>,</span></span>
+<span><span>  "payload"</span><span>: </span><span>"object"</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<ul>
+<li><code>topic</code>: The subscription topic (e.g., “crypto_prices”, “comments”, “activity”)</li>
+<li><code>type</code>: The message type/event (e.g., “update”, “reaction_created”, “orders_matched”)</li>
+<li><code>timestamp</code>: Unix timestamp in milliseconds</li>
+<li><code>payload</code>: Event-specific data object</li>
+</ul>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscription Management</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscribe to Topics</span></h3>
+<span>To subscribe to data streams, send a JSON message with this structure:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "action"</span><span>: </span><span>"subscribe"</span><span>,</span></span>
+<span><span>  "subscriptions"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "topic"</span><span>: </span><span>"topic_name"</span><span>,</span></span>
+<span><span>      "type"</span><span>: </span><span>"message_type"</span><span>,</span></span>
+<span><span>      "filters"</span><span>: </span><span>"optional_filter_string"</span><span>,</span></span>
+<span><span>      "clob_auth"</span><span>: {</span></span>
+<span><span>        "key"</span><span>: </span><span>"api_key"</span><span>,</span></span>
+<span><span>        "secret"</span><span>: </span><span>"api_secret"</span><span>, </span></span>
+<span><span>        "passphrase"</span><span>: </span><span>"api_passphrase"</span></span>
+<span><span>      },</span></span>
+<span><span>      "gamma_auth"</span><span>: {</span></span>
+<span><span>        "address"</span><span>: </span><span>"wallet_address"</span></span>
+<span><span>      }</span></span>
+<span><span>    }</span></span>
+<span><span>  ]</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Unsubscribe from Topics</span></h3>
+<span>To unsubscribe from data streams, send a similar message with <code>"action": "unsubscribe"</code>.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Error Handling</span></h2>
+<ul>
+<li>Connection errors will trigger automatic reconnection attempts</li>
+<li>Invalid subscription messages may result in connection closure</li>
+<li>Authentication failures will prevent successful subscription to protected topics</li>
+</ul></div><div><a><svg><path></path></svg><span>Market Channel</span></a><a><span>RTDS Crypto Prices</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

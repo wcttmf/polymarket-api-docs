@@ -1,0 +1,180 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><button><svg><path></path><path></path><path></path></svg><span>On this page</span></button><ul><li><a>Overview</a></li><li><a>Binance Source (crypto_prices)</a></li><li><a>Subscription Details</a></li><li><a>Subscription Message</a></li><li><a>With Symbol Filter</a></li><li><a>Chainlink Source (crypto_prices_chainlink)</a></li><li><a>Subscription Details</a></li><li><a>Subscription Message</a></li><li><a>With Symbol Filter</a></li><li><a>Message Format</a></li><li><a>Binance Source Message Format</a></li><li><a>Chainlink Source Message Format</a></li><li><a>Payload Fields</a></li><li><a>Example Messages</a></li><li><a>Binance Source Examples</a></li><li><a>Solana Price Update (Binance)</a></li><li><a>Bitcoin Price Update (Binance)</a></li><li><a>Chainlink Source Examples</a></li><li><a>Ethereum Price Update (Chainlink)</a></li><li><a>Bitcoin Price Update (Chainlink)</a></li><li><a>Supported Symbols</a></li><li><a>Binance Source Symbols</a></li><li><a>Chainlink Source Symbols</a></li><li><a>Notes</a></li><li><a>General</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Real Time Data Stream</div><div><h1>RTDS Crypto Prices</h1></div></div></header><div><div><div><svg><path></path></svg></div><div>Polymarket provides a Typescript client for interacting with this streaming service. <a>Download and view it’s documentation here</a></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Overview</span></h2>
+<span>The crypto prices subscription provides real-time updates for cryptocurrency price data from two different sources:</span>
+<ul>
+<li><strong>Binance Source</strong> (<code>crypto_prices</code>): Real-time price data from Binance exchange</li>
+<li><strong>Chainlink Source</strong> (<code>crypto_prices_chainlink</code>): Price data from Chainlink oracle networks</li>
+</ul>
+<span>Both streams deliver current market prices for various cryptocurrency trading pairs, but use different symbol formats and subscription structures.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Binance Source (<code>crypto_prices</code>)</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscription Details</span></h3>
+<ul>
+<li><strong>Topic</strong>: <code>crypto_prices</code></li>
+<li><strong>Type</strong>: <code>update</code></li>
+<li><strong>Authentication</strong>: Not required</li>
+<li><strong>Filters</strong>: Optional (specific symbols can be filtered)</li>
+<li><strong>Symbol Format</strong>: Lowercase concatenated pairs (e.g., <code>solusdt</code>, <code>btcusdt</code>)</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscription Message</span></h3>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "action"</span><span>: </span><span>"subscribe"</span><span>,</span></span>
+<span><span>  "subscriptions"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "topic"</span><span>: </span><span>"crypto_prices"</span><span>,</span></span>
+<span><span>      "type"</span><span>: </span><span>"update"</span></span>
+<span><span>    }</span></span>
+<span><span>  ]</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>With Symbol Filter</span></h3>
+<span>To subscribe to specific cryptocurrency symbols, include a filters parameter:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "action"</span><span>: </span><span>"subscribe"</span><span>, </span></span>
+<span><span>  "subscriptions"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "topic"</span><span>: </span><span>"crypto_prices"</span><span>,</span></span>
+<span><span>      "type"</span><span>: </span><span>"update"</span><span>,</span></span>
+<span><span>      "filters"</span><span>: </span><span>"solusdt,btcusdt,ethusdt"</span></span>
+<span><span>    }</span></span>
+<span><span>  ]</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Chainlink Source (<code>crypto_prices_chainlink</code>)</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscription Details</span></h3>
+<ul>
+<li><strong>Topic</strong>: <code>crypto_prices_chainlink</code></li>
+<li><strong>Type</strong>: <code>*</code> (all types)</li>
+<li><strong>Authentication</strong>: Not required</li>
+<li><strong>Filters</strong>: Optional (JSON object with symbol specification)</li>
+<li><strong>Symbol Format</strong>: Slash-separated pairs (e.g., <code>eth/usd</code>, <code>btc/usd</code>)</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Subscription Message</span></h3>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "action"</span><span>: </span><span>"subscribe"</span><span>,</span></span>
+<span><span>  "subscriptions"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "topic"</span><span>: </span><span>"crypto_prices_chainlink"</span><span>,</span></span>
+<span><span>      "type"</span><span>: </span><span>"*"</span><span>,</span></span>
+<span><span>      "filters"</span><span>: </span><span>""</span></span>
+<span><span>    }</span></span>
+<span><span>  ]</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>With Symbol Filter</span></h3>
+<span>To subscribe to specific cryptocurrency symbols, include a JSON filters parameter:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "action"</span><span>: </span><span>"subscribe"</span><span>,</span></span>
+<span><span>  "subscriptions"</span><span>: [</span></span>
+<span><span>    {</span></span>
+<span><span>      "topic"</span><span>: </span><span>"crypto_prices_chainlink"</span><span>,</span></span>
+<span><span>      "type"</span><span>: </span><span>"*"</span><span>,</span></span>
+<span><span>      "filters"</span><span>: </span><span>"{</span><span>\"</span><span>symbol</span><span>\"</span><span>:</span><span>\"</span><span>eth/usd</span><span>\"</span><span>}"</span></span>
+<span><span>    }</span></span>
+<span><span>  ]</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Message Format</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Binance Source Message Format</span></h3>
+<span>When subscribed to Binance crypto prices (<code>crypto_prices</code>), you’ll receive messages with the following structure:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>, </span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314064237</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"solusdt"</span><span>,</span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314064213</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>189.55</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Chainlink Source Message Format</span></h3>
+<span>When subscribed to Chainlink crypto prices (<code>crypto_prices_chainlink</code>), you’ll receive messages with the following structure:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices_chainlink"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>, </span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314064237</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"eth/usd"</span><span>,</span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314064213</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>3456.78</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Payload Fields</span></h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>symbol</code></td><td>string</td><td>Trading pair symbol<br/><strong>Binance</strong>: lowercase concatenated (e.g., “solusdt”, “btcusdt”)<br/><strong>Chainlink</strong>: slash-separated (e.g., “eth/usd”, “btc/usd”)</td></tr><tr><td><code>timestamp</code></td><td>number</td><td>Price timestamp in Unix milliseconds</td></tr><tr><td><code>value</code></td><td>number</td><td>Current price value in the quote currency</td></tr></tbody></table>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Example Messages</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Binance Source Examples</span></h3>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Solana Price Update (Binance)</span></h4>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314064237</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"solusdt"</span><span>, </span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314064213</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>189.55</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Bitcoin Price Update (Binance)</span></h4>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>, </span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314088421</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"btcusdt"</span><span>,</span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314088395</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>67234.50</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Chainlink Source Examples</span></h3>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Ethereum Price Update (Chainlink)</span></h4>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices_chainlink"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>,</span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314064237</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"eth/usd"</span><span>, </span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314064213</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>3456.78</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h4><div><a>​<div><svg><path></path></svg></div></a></div><span>Bitcoin Price Update (Chainlink)</span></h4>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>{</span></span>
+<span><span>  "topic"</span><span>: </span><span>"crypto_prices_chainlink"</span><span>,</span></span>
+<span><span>  "type"</span><span>: </span><span>"update"</span><span>, </span></span>
+<span><span>  "timestamp"</span><span>: </span><span>1753314088421</span><span>,</span></span>
+<span><span>  "payload"</span><span>: {</span></span>
+<span><span>    "symbol"</span><span>: </span><span>"btc/usd"</span><span>,</span></span>
+<span><span>    "timestamp"</span><span>: </span><span>1753314088395</span><span>,</span></span>
+<span><span>    "value"</span><span>: </span><span>67234.50</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+</code></pre></div></div></div>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Supported Symbols</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Binance Source Symbols</span></h3>
+<span>The Binance source supports various cryptocurrency trading pairs using lowercase concatenated format:</span>
+<ul>
+<li><code>btcusdt</code> - Bitcoin to USDT</li>
+<li><code>ethusdt</code> - Ethereum to USDT</li>
+<li><code>solusdt</code> - Solana to USDT</li>
+<li><code>xrpusdt</code> - XRP to USDT</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Chainlink Source Symbols</span></h3>
+<span>The Chainlink source supports cryptocurrency trading pairs using slash-separated format:</span>
+<ul>
+<li><code>btc/usd</code> - Bitcoin to USD</li>
+<li><code>eth/usd</code> - Ethereum to USD</li>
+<li><code>sol/usd</code> - Solana to USD</li>
+<li><code>xrp/usd</code> - XRP to USD</li>
+</ul>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Notes</span></h2>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>General</span></h3>
+<ul>
+<li>Price updates are sent as market prices change</li>
+<li>The timestamp in the payload represents when the price was recorded</li>
+<li>The outer timestamp represents when the message was sent via WebSocket</li>
+<li>No authentication is required for crypto price data</li>
+</ul></div><div><a><svg><path></path></svg><span>RTDS Overview</span></a><a><span>RTDS Comments</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

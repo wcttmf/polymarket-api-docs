@@ -1,13 +1,29 @@
-<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Main Changes</div><div><h1>Polymarket Changelog</h1></div></div><div><p>Welcome to the Polymarket Changelog. Here you will find any important changes to Polymarket, including but not limited to CLOB, API, UI and Mobile Applications.</p></div></header><div></div><div><div><ul><li><button> <!-- -->Developers / API</button></li><li><button> <!-- -->General / UI</button></li></ul><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>August 26, 2025</div><div>Updated /trades and /activity endpoints</div></div><div><div><ul>
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><button><svg><path></path><path></path><path></path></svg><span>On this page</span></button><ul><li><a>Sept 24, 2025</a></li><li><a>September 15, 2025</a></li><li><a>August 26, 2025</a></li><li><a>August 21, 2025</a></li><li><a>July 23, 2025</a></li><li><a>June 3, 2025</a></li><li><a>June 3, 2025</a></li><li><a>May 28, 2025</a></li><li><a>May 28, 2025</a></li><li><a>May 15, 2025</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Main Changes</div><div><h1>Polymarket Changelog</h1><div><button><svg><path></path><path></path><circle></circle></svg></button></div></div></div><div><p>Welcome to the Polymarket Changelog. Here you will find any important changes to Polymarket, including but not limited to CLOB, API, UI and Mobile Applications.</p></div><div><button><svg><path></path><path></path><circle></circle></svg></button></div></header><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>Sept 24, 2025</div><div>Polymarket Real-Time Data Socket (RTDS) official release</div></div><div><div><ul>
+<li><strong>Crypto Price Feeds</strong>: Access real-time cryptocurrency prices from two sources (Binance &amp; Chainlink)</li>
+<li><strong>Comment Streaming</strong>: Real-time updates for comment events including new comments, replies, and reactions</li>
+<li><strong>Dynamic Subscriptions</strong>: Add, remove, and modify subscriptions without reconnecting</li>
+<li><strong>TypeScript Client</strong>: Official TypeScript client available at <a>real-time-data-client</a>
+For complete documentation, see <a>RTDS Overview</a>.</li>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>September 15, 2025</div><div>WSS price_change event update</div></div><div><div><ul>
+<li>There has been a significant change to the structure of the price change message. This update will be applied at 11PM UTC September 15, 2025. We apologize for the short notice<!-- -->
+<ul>
+<li>Please see the <a>migration guide</a> for details.</li>
+</ul>
+</li>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>August 26, 2025</div><div>Updated /trades and /activity endpoints</div></div><div><div><ul>
 <li>Reduced maximum values for query parameters on Data-API /trades and /activity:<!-- -->
 <ul>
 <li><code>limit</code>: 500</li>
 <li><code>offset</code>: 1,000</li>
 </ul>
 </li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>August 21, 2025</div><div>Batch Orders Increase</div></div><div><div><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>August 21, 2025</div><div>Batch Orders Increase</div></div><div><div><ul>
 <li>The batch orders limit has been increased from from 5 -&gt; 15. Read more about the batch orders functionality <a>here</a>.</li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>July 23, 2025</div><div>Get Book(s) update</div></div><div><div><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>July 23, 2025</div><div>Get Book(s) update</div></div><div><div><ul>
 <li>We’re adding new fields to the <code>get-book</code> and <code>get-books</code> CLOB endpoints to include key market metadata that previously required separate queries.<!-- -->
 <ul>
 <li><code>min_order_size</code>
@@ -30,11 +46,14 @@
 </li>
 </ul>
 </li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>June 3, 2025</div><div>New Batch Orders Endpoint</div></div><div><div><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>June 3, 2025</div><div>New Batch Orders Endpoint</div></div><div><div><ul>
 <li>We’re excited to roll out a highly requested feature: <strong>order batching</strong>. With this new endpoint, users can now submit up to five trades in a single request. To help you get started, we’ve included sample code demonstrating how to use it. Please see <a>Place Multiple Orders (Batching)</a> for more details.</li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>June 3, 2025</div><div>Change to /data/trades</div></div><div><div><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>June 3, 2025</div><div>Change to /data/trades</div></div><div><div><ul>
 <li>We’re adding a new <code>side</code> field to the <code>MakerOrder</code> portion of the trade object. This field will indicate whether the maker order is a <code>buy</code> or <code>sell</code>, helping to clarify trade events where the maker side was previously ambiguous. For more details, refer to the MakerOrder object on the <a>Get Trades</a> page.</li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 28, 2025</div><div>Websocket Changes</div></div><div><div><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 28, 2025</div><div>Websocket Changes</div></div><div><div><ul>
 <li>The 100 token subscription limit has been removed for the Markets channel. You can now subscribe to as many token IDs as needed for your use case.</li>
 <li>New Subscribe Field <code>initial_dump</code>
 <ul>
@@ -42,10 +61,12 @@
 <li><code>default: true</code></li>
 </ul>
 </li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 28, 2025</div><div>New FAK Order Type</div></div><div><div><span>We’re excited to introduce a new order type soon to be available to all users: Fill and Kill (FAK). FAK orders behave similarly to the well-known Fill or Kil(FOK) orders, but with a key difference:</span><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 28, 2025</div><div>New FAK Order Type</div></div><div><div><span>We’re excited to introduce a new order type soon to be available to all users: Fill and Kill (FAK). FAK orders behave similarly to the well-known Fill or Kil(FOK) orders, but with a key difference:</span><ul>
 <li>FAK will fill as many shares as possible immediately at your specified price, and any remaining unfilled portion will be canceled.</li>
 <li>Unlike FOK, which requires the entire order to fill instantly or be canceled, FAK is more flexible and aims to capture partial fills if possible.</li>
-</ul></div></div></div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 15, 2025</div><div>Increased API Rate Limits</div></div><div><div><span>All API users will enjoy increased rate limits for the CLOB endpoints.</span><ul>
+</ul></div></div></div>
+<div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>May 15, 2025</div><div>Increased API Rate Limits</div></div><div><div><span>All API users will enjoy increased rate limits for the CLOB endpoints.</span><ul>
 <li>CLOB - /books (website) (300req - 10s / Throttle requests over the maximum configured rate)</li>
 <li>CLOB - /books (50 req - 10s / Throttle requests over the maximum configured rate)</li>
 <li>CLOB - /price (100req - 10s / Throttle requests over the maximum configured rate)</li>
@@ -54,4 +75,4 @@
 <li>CLOB POST /order - 3000 every 10 minutes (5/s) - Throttle requests over the maximum configured rate</li>
 <li>CLOB DELETE /order - 500 every 10s (50/s) - (BURST) - Throttle requests over the maximum configured rate</li>
 <li>DELETE /order - 3000 every 10 minutes (5/s) - Throttle requests over the maximum configured rate</li>
-</ul></div></div></div></div></div></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
+</ul></div></div></div></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

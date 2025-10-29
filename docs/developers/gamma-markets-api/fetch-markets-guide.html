@@ -1,0 +1,101 @@
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><button><svg><path></path><path></path><path></path></svg><span>On this page</span></button><ul><li><a>Overview</a></li><li><a>1. Fetch by Slug</a></li><li><a>How to Extract the Slug</a></li><li><a>API Endpoints</a></li><li><a>Examples</a></li><li><a>2. Fetch by Tags</a></li><li><a>Discover Available Tags</a></li><li><a>Using Tags in Market Requests</a></li><li><a>Additional Tag Filtering</a></li><li><a>3. Fetch All Active Markets</a></li><li><a>Key Parameters</a></li><li><a>Examples</a></li><li><a>Pagination</a></li><li><a>Best Practices</a></li><li><a>Related Endpoints</a></li></ul></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Gamma Structure</div><div><h1>How to Fetch Markets</h1></div></div></header><div><span><div><div><svg><path></path></svg></div><div>Both the getEvents and getMarkets are paginated. See <a>pagination section</a> for details.</div></div>
+This guide covers the three recommended approaches for fetching market data from the Gamma API, each optimized for different use cases.</span>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Overview</span></h2>
+<span>There are three main strategies for retrieving market data:</span>
+<ol>
+<li><strong>By Slug</strong> - Best for fetching specific individual markets or events</li>
+<li><strong>By Tags</strong> - Ideal for filtering markets by category or sport</li>
+<li><strong>Via Events Endpoint</strong> - Most efficient for retrieving all active markets</li>
+</ol>
+<hr/>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>1. Fetch by Slug</span></h2>
+<span><strong>Use Case:</strong> When you need to retrieve a specific market or event that you already know about.</span>
+<span>Individual markets and events are best fetched using their unique slug identifier. The slug can be found directly in the Polymarket frontend URL.</span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>How to Extract the Slug</span></h3>
+<span>From any Polymarket URL, the slug is the path segment after <code>/event/</code> or <code>/market/</code>:</span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>https://polymarket.com/event/fed-decision-in-october?tid=1758818660485</span></span>
+<span><span>                            ↑</span></span>
+<span><span>                  Slug: fed-decision-in-october</span></span>
+<span><span></span></span></code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>API Endpoints</span></h3>
+<span><strong>For Events:</strong> <a>GET /events/slug/</a></span>
+<span><strong>For Markets:</strong> <a>GET /markets/slug/</a></span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Examples</span></h3>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>curl</span><span> "https://gamma-api.polymarket.com/events/slug/fed-decision-in-october"</span></span>
+</code></pre></div></div></div>
+<hr/>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>2. Fetch by Tags</span></h2>
+<span><strong>Use Case:</strong> When you want to filter markets by category, sport, or topic.</span>
+<span>Tags provide a powerful way to categorize and filter markets. You can discover available tags and then use them to filter your market requests.</span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Discover Available Tags</span></h3>
+<span><strong>General Tags:</strong> <a>GET /tags</a></span>
+<span><strong>Sports Tags &amp; Metadata:</strong> <a>GET /sports</a></span>
+<span>The <code>/sports</code> endpoint returns comprehensive metadata for sports including tag IDs, images, resolution sources, and series information.</span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Using Tags in Market Requests</span></h3>
+<span>Once you have tag IDs, you can use them with the <code>tag_id</code> parameter in both markets and events endpoints.</span>
+<span><strong>Markets with Tags:</strong> <a>GET /markets</a></span>
+<span><strong>Events with Tags:</strong> <a>GET /events</a></span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>curl</span><span> "https://gamma-api.polymarket.com/events?tag_id=100381&amp;limit=1&amp;closed=false"</span></span>
+<span></span>
+</code></pre></div></div></div>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Additional Tag Filtering</span></h3>
+<span>You can also:</span>
+<ul>
+<li>Use <code>related_tags=true</code> to include related tag markets</li>
+<li>Exclude specific tags with <code>exclude_tag_id</code></li>
+</ul>
+<hr/>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>3. Fetch All Active Markets</span></h2>
+<span><strong>Use Case:</strong> When you need to retrieve all available active markets, typically for broader analysis or market discovery.</span>
+<span>The most efficient approach is to use the <code>/events</code> endpoint and work backwards, as events contain their associated markets.</span>
+<span><strong>Events Endpoint:</strong> <a>GET /events</a></span>
+<span><strong>Markets Endpoint:</strong> <a>GET /markets</a></span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Key Parameters</span></h3>
+<ul>
+<li><code>order=id</code> - Order by event ID</li>
+<li><code>ascending=false</code> - Get newest events first</li>
+<li><code>closed=false</code> - Only active markets</li>
+<li><code>limit</code> - Control response size</li>
+<li><code>offset</code> - For pagination</li>
+</ul>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Examples</span></h3>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span>curl</span><span> "https://gamma-api.polymarket.com/events?order=id&amp;ascending=false&amp;closed=false&amp;limit=100"</span></span>
+</code></pre></div></div></div>
+<span>This approach gives you all active markets ordered from newest to oldest, allowing you to systematically process all available trading opportunities.</span>
+<h3><div><a>​<div><svg><path></path></svg></div></a></div><span>Pagination</span></h3>
+<span>For large datasets, use pagination with <code>limit</code> and <code>offset</code> parameters:</span>
+<ul>
+<li><code>limit=50</code> - Return 50 results per page</li>
+<li><code>offset=0</code> - Start from the beginning (increment by limit for subsequent pages)</li>
+</ul>
+<span><strong>Pagination Examples:</strong></span>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span># Page 1: First 50 results (offset=0)</span></span>
+<span><span>curl</span><span> "https://gamma-api.polymarket.com/events?order=id&amp;ascending=false&amp;closed=false&amp;limit=50&amp;offset=0"</span></span>
+</code></pre></div></div></div>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span># Page 2: Next 50 results (offset=50)</span></span>
+<span><span>curl</span><span> "https://gamma-api.polymarket.com/events?order=id&amp;ascending=false&amp;closed=false&amp;limit=50&amp;offset=50"</span></span>
+</code></pre></div></div></div>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span># Page 3: Next 50 results (offset=100)</span></span>
+<span><span>curl</span><span> "https://gamma-api.polymarket.com/events?order=id&amp;ascending=false&amp;closed=false&amp;limit=50&amp;offset=100"</span></span>
+</code></pre></div></div></div>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span># Paginating through markets with tag filtering</span></span>
+<span><span>curl</span><span> "https://gamma-api.polymarket.com/markets?tag_id=100381&amp;closed=false&amp;limit=25&amp;offset=0"</span></span>
+</code></pre></div></div></div>
+<div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div><div><div><pre><code><span><span># Next page of markets with tag filtering</span></span>
+<span><span>curl</span><span> "https://gamma-api.polymarket.com/markets?tag_id=100381&amp;closed=false&amp;limit=25&amp;offset=25"</span></span>
+</code></pre></div></div></div>
+<hr/>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Best Practices</span></h2>
+<ol>
+<li><strong>For Individual Markets:</strong> Always use the slug method for best performance</li>
+<li><strong>For Category Browsing:</strong> Use tag filtering to reduce API calls</li>
+<li><strong>For Complete Market Discovery:</strong> Use the events endpoint with pagination</li>
+<li><strong>Always Include <code>closed=false</code>:</strong> Unless you specifically need historical data</li>
+<li><strong>Implement Rate Limiting:</strong> Respect API limits for production applications</li>
+</ol>
+<h2><div><a>​<div><svg><path></path></svg></div></a></div><span>Related Endpoints</span></h2>
+<ul>
+<li><a>Get Markets</a> - Full markets endpoint documentation</li>
+<li><a>Get Events</a> - Full events endpoint documentation</li>
+<li><a>Search Markets</a> - Search functionality</li>
+</ul></div><div><a><svg><path></path></svg><span>Gamma Structure</span></a><a><span>Health check</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>

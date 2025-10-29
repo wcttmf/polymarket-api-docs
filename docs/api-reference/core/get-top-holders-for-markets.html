@@ -1,39 +1,39 @@
-<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><span>Get top holders for markets</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code>curl --request GET \
-  --url https://data-api.polymarket.com/holders</code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>401</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code>[
-  {
-    "token": "&lt;string&gt;",
-    "holders": [
-      {
-        "proxyWallet": "0x56687bf447db6ffa42ffe2204a05edaa20f55839",
-        "bio": "&lt;string&gt;",
-        "asset": "&lt;string&gt;",
-        "pseudonym": "&lt;string&gt;",
-        "amount": 123,
-        "displayUsernamePublic": true,
-        "outcomeIndex": 123,
-        "name": "&lt;string&gt;",
-        "profileImage": "&lt;string&gt;",
-        "profileImageOptimized": "&lt;string&gt;"
-      }
-    ]
-  }
-]</code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Core</div><div><h1>Get top holders for markets</h1></div></div></header><div><div><div><div><div><div>GET</div><div><div><div><svg></svg></div><div>/</div><div>holders</div></div></div></div><button><span>Try it</span><svg></svg></button></div></div></div><div><div><div><div><div><span>Get top holders for markets</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code>curl --request GET \
-  --url https://data-api.polymarket.com/holders</code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>401</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code>[
-  {
-    "token": "&lt;string&gt;",
-    "holders": [
-      {
-        "proxyWallet": "0x56687bf447db6ffa42ffe2204a05edaa20f55839",
-        "bio": "&lt;string&gt;",
-        "asset": "&lt;string&gt;",
-        "pseudonym": "&lt;string&gt;",
-        "amount": 123,
-        "displayUsernamePublic": true,
-        "outcomeIndex": 123,
-        "name": "&lt;string&gt;",
-        "profileImage": "&lt;string&gt;",
-        "profileImageOptimized": "&lt;string&gt;"
-      }
-    ]
-  }
-]</code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div></div><div><div><div><div><h4>Query Parameters</h4><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>limit</div><div><div><span>integer</span></div><div><span>default:</span><span>100</span></div></div></div></div></div><div><div>Required range: <code>0 &lt;= x &lt;= 500</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>market</div><div><div><span>string[]</span></div><div>required</div></div></div></div></div><div><div><p>Comma-separated list of condition IDs.</p></div><div><p>0x-prefixed 64-hex string</p></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>minBalance</div><div><div><span>integer</span></div><div><span>default:</span><span>1</span></div></div></div></div></div><div><div>Required range: <code>0 &lt;= x &lt;= 999999</code></div></div></div></div></div><div><div><div><h4>Response</h4><div><div><div><button><div><span>200</span><svg><path></path></svg></div></button></div><div><button><div><span>application/json</span></div></button></div></div></div></div><div><div><p>Success</p></div></div></div><div><div><div><p>The response is of type <code>object[]</code>.</p></div></div></div></div></div><div><a><svg><path></path></svg><span>Get user activity</span></a><a><span>Get total value of a user's positions</span><svg><path></path></svg></a></div><div><div><div><input/><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
+<div class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] h-[calc(100vh-9.5rem)] top-[calc(9.5rem-var(--sidenav-move-up,0px))]" id="content-side-layout"><div><div><div><div><span>Get top holders for markets</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://data-api.polymarket.com/holders</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>401</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>[</span></span>
+<span><span>  {</span></span>
+<span><span>    "token"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "holders"</span><span>: [</span></span>
+<span><span>      {</span></span>
+<span><span>        "proxyWallet"</span><span>: </span><span>"0x56687bf447db6ffa42ffe2204a05edaa20f55839"</span><span>,</span></span>
+<span><span>        "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "asset"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "amount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "outcomeIndex"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "profileImageOptimized"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      }</span></span>
+<span><span>    ]</span></span>
+<span><span>  }</span></span>
+<span><span>]</span></span></code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div><div class="relative grow box-border flex-col w-full mx-auto px-1 lg:pl-[23.7rem] lg:-ml-12 xl:w-[calc(100%-28rem)]" id="content-area"><header><div><div>Core</div><div><h1>Get top holders for markets</h1></div></div></header><div><div><div><div><div><div>GET</div><div><div><div><svg></svg></div><div>/</div><div>holders</div></div></div></div><button><span>Try it</span><svg></svg></button></div></div></div><div><div><div><div><div><span>Get top holders for markets</span></div><div><button><div><svg></svg><p>cURL</p><svg><path></path><path></path></svg></div></button><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>curl</span><span> --request</span><span> GET</span><span> \</span></span>
+<span><span>  --url</span><span> https://data-api.polymarket.com/holders</span></span></code></pre></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><div><div><div><button><div>200</div><div></div></button><button><div>400</div></button><button><div>401</div></button><button><div>500</div></button></div><div><div><button><svg><path></path><path></path></svg></button><div>Copy</div></div><div><button><svg><path></path><path></path></svg></button><div>Ask AI</div></div></div></div><div><div><div><div><pre><code><span><span>[</span></span>
+<span><span>  {</span></span>
+<span><span>    "token"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>    "holders"</span><span>: [</span></span>
+<span><span>      {</span></span>
+<span><span>        "proxyWallet"</span><span>: </span><span>"0x56687bf447db6ffa42ffe2204a05edaa20f55839"</span><span>,</span></span>
+<span><span>        "bio"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "asset"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "pseudonym"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "amount"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "displayUsernamePublic"</span><span>: </span><span>true</span><span>,</span></span>
+<span><span>        "outcomeIndex"</span><span>: </span><span>123</span><span>,</span></span>
+<span><span>        "name"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "profileImage"</span><span>: </span><span>"&lt;string&gt;"</span><span>,</span></span>
+<span><span>        "profileImageOptimized"</span><span>: </span><span>"&lt;string&gt;"</span></span>
+<span><span>      }</span></span>
+<span><span>    ]</span></span>
+<span><span>  }</span></span>
+<span><span>]</span></span></code></pre></div></div></div><div></div><div></div><div></div></div></div></div></div></div><div><div><div><div><h4>Query Parameters</h4><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>limit</div><div><div><span>integer</span></div><div><span>default:</span><span>100</span></div></div></div></div></div><div><div>Required range: <code>0 &lt;= x &lt;= 500</code></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>market</div><div><div><span>string[]</span></div><div>required</div></div></div></div></div><div><div><p>Comma-separated list of condition IDs.</p></div><div><p>0x-prefixed 64-hex string</p></div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>minBalance</div><div><div><span>integer</span></div><div><span>default:</span><span>1</span></div></div></div></div></div><div><div>Required range: <code>0 &lt;= x &lt;= 999999</code></div></div></div></div></div><div><div><div><h4>Response</h4><div><div><div><button><div><span>200</span><svg><path></path></svg></div></button></div><div><button><div><span>application/json</span></div></button></div></div></div></div><div><div><p>Success</p></div></div></div><div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>token</div><div><div><span>string</span></div></div></div></div></div><div></div></div></div><div><div><div><div><div><div><a>​<div><svg><path></path></svg></div></a></div><div>holders</div><div><div><span>object[]</span></div></div></div></div></div><div><div><details><summary><svg></svg><div><p>Show<!-- --> <!-- -->child attributes</p></div></summary><div></div></details></div></div></div></div></div></div></div><div><a><svg><path></path></svg><span>Get user activity</span></a><a><span>Get total value of a user's positions</span><svg><path></path></svg></a></div><div><div><div><input/><span>⌘<!-- -->I</span><button><svg><path></path><path></path></svg></button></div></div></div><footer><div><a><span>github</span><svg></svg></a></div><div><div><a>Powered by Mintlify</a></div></div></footer></div>
